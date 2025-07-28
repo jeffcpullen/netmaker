@@ -1,4 +1,4 @@
-{% if netmaker_install_prometheus or netmaker_install_grafana or netmaker_install_netmaker_exporter %}
+{% if netmaker_install_prometheus or netmaker_install_grafana or netmaker_install_metrics %}
 version: "3.4"
 
 services:
@@ -38,7 +38,7 @@ services:
       - netmaker
 {% endif %}
 
-{% if netmaker_install_netmaker_exporter %}
+{% if netmaker_install_metrics %}
   netmaker-exporter:
     container_name: netmaker-exporter
     image: gravitl/netmaker-exporter:latest

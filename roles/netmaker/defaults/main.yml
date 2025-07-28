@@ -67,7 +67,6 @@ netmaker_install_core: true
 netmaker_install_metrics: true
 netmaker_install_prometheus: true
 netmaker_install_grafana: true
-netmaker_install_netmaker_exporter: true
 
 # The email used for ACME certificate registration
 netmaker_domain_registration_email: ''
