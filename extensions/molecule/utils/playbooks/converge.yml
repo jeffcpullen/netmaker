@@ -1,0 +1,26 @@
+---
+- name: Shared integration test runner
+  hosts: molecule
+  gather_facts: true
+
+  tasks:
+    - name: Force reinstallation of local collection to capture changes
+      community.general.ansible_galaxy_install:
+        type: collection
+        requirements_file: ../local_collection.yml
+        force: true
+      delegate_to: localhost
+      changed_when: false
+      run_once: true
+
+    - name: Load the vars
+      ansible.builtin.include_vars:
+        file: ../../utils/vars/vars.yml
+
+    - name: "Integration test: {{ test_name }}"
+      ansible.builtin.include_role:
+        name: "{{ test_path }}"
+      vars:
+        test_state: "present"
+        test_path: "{{ integration_tests_path }}{{ test_name }}"
+        test_name: "{{ molecule_scenario_name.replace('integration_', '') }}"

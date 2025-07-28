@@ -1,0 +1,46 @@
+---
+
+- name: Netmaker | dl_netmaker_configs | Create netmaker directory
+  ansible.builtin.file:
+    path: "{{ netmaker_dir['path'] }}"
+    owner: "{{ netmaker_dir['owner'] }}"
+    group: "{{ netmaker_dir['group'] }}"
+    mode: "{{ netmaker_dir['mode'] }}"
+    state: directory
+
+- name: Netmaker | dl_netmaker_configs | Download configs {{ __netmaker_dl_config['name'] | default('') }}
+  when: not __netmaker_dl_config['pro_only']
+  ansible.builtin.get_url:
+    url: "{{ __netmaker_dl_config['source'] }}"
+    dest: "{{ __netmaker_dl_config['dest'] }}"
+    owner: "{{ __netmaker_dl_config['user'] | default(netmaker_user, true) }}"
+    group: "{{ __netmaker_dl_config['group'] | default(netmaker_group, true) }}"
+    mode: "{{ __netmaker_dl_config['group'] | default(netmaker_mode, true) }}"
+  loop: "{{ netmaker_configs }}"
+  loop_control:
+    loop_var: __netmaker_dl_config
+
+- name: Netmaker | dl_netmaker_configs | Download pro only configs {{ __netmaker_dl_config['name'] | default('') }}
+  when:
+    - netmaker_install_type == 'pro'
+    - __netmaker_dl_config['pro_only']
+  ansible.builtin.get_url:
+    url: "{{ __netmaker_dl_config['source'] }}"
+    dest: "{{ __netmaker_dl_config['dest'] }}"
+    owner: "{{ __netmaker_dl_config['user'] | default(netmaker_user, true) }}"
+    group: "{{ __netmaker_dl_config['group'] | default(netmaker_group, true) }}"
+    mode: "{{ __netmaker_dl_config['group'] | default(netmaker_mode, true) }}"
+  loop: "{{ netmaker_configs }}"
+  loop_control:
+    loop_var: __netmaker_dl_config
+
+- name: Netmaker | dl_netmaker_configs | Link .env to user config
+  ansible.builtin.file:
+    src: "{{ netmaker_dir['path'] }}/netmaker.env"
+    dest: "{{ netmaker_dir['path'] }}/.env"
+    state: link
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    force: true
+
+...

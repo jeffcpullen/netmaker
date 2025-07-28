@@ -1,0 +1,9 @@
+---
+ARG TAG=41
+FROM quay.io/fedora/fedora:${TAG}
+ARG PACKAGES="python3 python3-libdnf5"
+
+RUN dnf update -y && \
+    dnf install -y ${PACKAGES} && \
+    dnf clean all && \
+    rm -rf /var/cache/dnf

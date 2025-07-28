@@ -1,0 +1,14 @@
+---
+- name: Prepare play
+  hosts: molecule
+  gather_facts: false
+  tasks:
+    # - name: Molecule | Prepare | Ensure python is installed
+    #   ansible.builtin.package:
+    #     name:
+    #       - python3
+    #       - python3-pip
+    #     state: present
+    - name: Molecule | Prepare | Ping hosts
+      ansible.builtin.ping:
+...

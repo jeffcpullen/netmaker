@@ -1,0 +1,73 @@
+---
+platforms:
+  # - name: molecule-netmaker-debian-bullseye
+  #   image: "localhost/debian:bullseye"
+  # - name: molecule-netmaker-debian-bookworm
+  #   image: "localhost/debian:bookworm"
+  # - name: molecule-netmaker-ubuntu-2404
+  #   image: "localhost/ubuntu:noble"
+  - name: molecule-netmaker-centos-9
+    image: "localhost/centos:9"
+  # - name: molecule-netmaker-fedora-41
+  #   image: "localhost/netmaker-fedora:41"
+  # - name: molecule-netmaker-fedora-42
+  #   image: "localhost/netmaker-fedora:42"
+provisioner:
+  name: ansible
+  playbooks:
+    cleanup: ../utils/playbooks/cleanup.yml
+    converge: ../utils/playbooks/converge.yml
+    destroy: ../utils/playbooks/destroy.yml
+    prepare: ../utils/playbooks/prepare.yml
+    create: ../utils/playbooks/create.yml
+  inventory:
+    host_vars:
+      localhost:
+        molecule_container_builds:
+          - name: localhost/centos:9
+            path: ../containers/centos
+            extra_args: "--build-arg TAG=9"
+          - name: localhost/debian:bookworm
+            path: ../containers/debian
+            extra_args: "--build-arg TAG=bookworm"
+          - name: localhost/debian:bullseye
+            path: ../containers/debian
+            extra_args: "--build-arg TAG=bullseye"
+          - name: localhost/ubuntu:noble
+            path: ../containers/ubuntu
+            extra_args: "--build-arg TAG=noble"
+          - name: localhost/netmaker-fedora:41
+            path: ../containers/fedora
+            extra_args: "--build-arg TAG=41"
+          - name: localhost/netmaker-fedora:42
+            path: ../containers/fedora
+            extra_args: "--build-arg TAG=42"
+  #     molecule-netmaker-fedora-41:
+  #       ansible_become:: true
+scenario:
+  test_sequence:
+    - dependency
+    - cleanup
+    - destroy
+    - syntax
+    - create
+    - prepare
+    - converge
+    - idempotence
+    - cleanup
+    - destroy
+  destroy_sequence:
+    - destroy
+driver:
+  name: default
+  options:
+    managed: false
+    login_cmd_template: 'podman exec -ti {instance} bash'
+    ansible_connection_options:
+      ansible_connection: podman
+dependency:
+  enabled: true
+  name: galaxy
+  options:
+    requirements-file: molecule/utils/requirements.yml
+...

@@ -1,0 +1,99 @@
+---
+
+- name: Netmaker | load_envs | Load netmaker.default.env into register
+  vars:
+    __netmaker_default_path: "{{ (netmaker_configs |
+               selectattr('name', 'equalto', 'default_env') |
+               list | first)['dest'] }}"
+  ansible.builtin.slurp:
+    src: "{{ __netmaker_default_path }}"
+  register: __netmaker_slurp_default_env
+
+- name: Netmaker | load_envs | Load default variables from netmaker.default.env
+  ansible.builtin.set_fact:
+    __netmaker_default_env_vars: "{{
+      (__netmaker_slurp_default_env['content'] |
+      b64decode).splitlines() |
+      select('match', '^[^#].*=.+') |
+      map('split', '=') |
+      community.general.dict }}"
+
+- name: Netmaker | load_envs | Print default env variables
+  ansible.builtin.debug:
+    var: __netmaker_default_env_vars
+  run_once: true
+
+- name: Netmaker | load_envs | Apply defaults to system config
+  when: __netmaker_env_vars is not defined
+  ansible.builtin.set_fact:
+    __netmaker_env_vars: "{{ __netmaker_default_env_vars }}"
+
+- name: Netmaker | load_envs | Save env variables
+  vars:
+    __netmaker_update_config:
+      NM_DOMAIN: "{{ netmaker_base_domain | default(omit, true) }}"
+      NM_EMAIL: "{{ netmaker_domain_registration_email | default(omit, true) }}"
+      ALLOWED_EMAIL_DOMAINS: "{{ netmaker_allowed_email_domains | default(omit, true) }}"
+      FRONTEND_URL: "{{ netmaker_frontend_url | default(omit, true) }}"
+      UI_IMAGE_TAG: "{{ netmaker_ui_image_tag | default(omit, true) }}"
+      SERVER_HOST: "{{ netmaker_server_host | default(omit, true) }}"
+      SERVER_HOST6: "{{ netmaker_server_host_ipv6 | default(omit, true) }}"
+      MASTER_KEY: "{{ netmaker_api_password | default(omit, true) }}"
+      MQ_USERNAME: "{{ netmaker_mq_username | default(omit, true) }}"
+      MQ_PASSWORD: "{{ netmaker_mq_password | default(omit, true) }}"
+      INSTALL_TYPE: "{{ netmaker_install_type }}"
+      NODE_ID: "{{ ansible_hostname | default(omit, true) }}"
+      DNS_MODE: "{{ netmaker_dns_mode | default(omit, true) }}"
+      NETCLIENT_AUTO_UPDATE: "{{ netmaker_netclient_auto_update | default(omit, true) }}"
+      API_PORT: "{{ netmaker_api_port | default(omit, true) }}"
+      MANAGE_DNS: "{{ netmaker_manage_dns | default(omit, true) }}"
+      DEFAULT_DOMAIN: "{{ netmaker_default_domain | default(omit, true) }}"
+      CORS_ALLOWED_ORIGIN: "{{ netmaker_cors_allowed_origin | default(omit, true) }}"
+      DISPLAY_KEYS: "{{ netmaker_display_keys | default(omit, true) }}"
+      DATABASE: "{{ netmaker_database | default(omit, true) }}"
+      SERVER_BROKER_ENDPOINT: "{{ netmaker_server_broker_endpoint | default(omit, true) }}"
+      VERBOSITY: "{{ netmaker_verbosity | default(omit, true) }}"
+      DEBUG_MODE: "{{ netmaker_debug | default(omit, true) }}"
+      REST_BACKEND: "{{ netmaker_rest_backend | default(omit, true) }}"
+      DISABLE_REMOTE_IP_CHECK: "{{ netmaker_disable_remote_ip_check | default(omit, true) }}"
+      TELEMETRY: "{{ netmaker_telemetry | default(omit, true) }}"
+      AUTH_PROVIDER: "{{ netmaker_auth_provider | default(omit, true) }}"
+      CLIENT_ID: "{{ netmaker_client_id | default(omit, true) }}"
+      CLIENT_SECRET: "{{ netmaker_client_secret | default(omit, true) }}"
+      AZURE_TENANT: "{{ netmaker_azure_tenant | default(omit, true) }}"
+      OIDC_ISSUER: "{{ netmaker_oidc_issuer | default(omit, true) }}"
+      EXPORTER_API_PORT: "{{ netmaker_exporter_api_port | default(omit, true) }}"
+      JWT_VALIDITY_DURATION: "{{ netmaker_jwt_validity_duration | default(omit, true) }}"
+      RAC_RESTRICT_TO_SINGLE_NETWORK: "{{ netmaker_rac_restrict_to_single_network | default(omit, true) }}"
+      CACHING_ENABLED: "{{ netmaker_caching_enabled | default(omit, true) }}"
+      ENDPOINT_DETECTION: "{{ netmaker_endpoint_detection | default(omit, true) }}"
+      SMTP_HOST: "{{ netmaker_smtp_host | default(omit, true) }}"
+      SMTP_PORT: "{{ netmaker_smtp_port | default(omit, true) }}"
+      EMAIL_SENDER_ADDR: "{{ netmaker_email_sender_address | default(omit, true) }}"
+      EMAIL_SENDER_USER: "{{ netmaker_email_sender_user | default(omit, true) }}"
+      EMAIL_SENDER_PASSWORD: "{{ netmaker_email_sender_password | default(omit, true) }}"
+  ansible.builtin.include_tasks:
+    file: save_config.yml
+
+- name: Netmaker | load_envs | Save env variables (professional version only)
+  when:
+    - netmaker_install_type == 'pro'
+  vars:
+    __netmaker_update_config:
+      SERVER_IMAGE_TAG: "{{ netmaker_server_image_tag }}-ee"
+      NETMAKER_TENANT_ID: "{{ netmaker_professional_tenant_id }}"
+      LICENSE_KEY: "{{ netmaker_professional_license_key }}"
+      METRICS_EXPORTER: "{{ netmaker_install_metrics | default(omit, true) }}"
+      PROMETHEUS: "{{ netmaker_install_prometheus | default(omit, true) }}"
+  ansible.builtin.include_tasks:
+    file: save_config.yml
+
+- name: "Netmaker | load_envs | Write env variables to {{ netmaker_config_path }}"
+  ansible.builtin.template:
+    src: netmaker.env.j2
+    dest: "{{ netmaker_config_path }}"
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: "{{ netmaker_mode }}"
+
+...

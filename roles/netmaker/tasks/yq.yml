@@ -1,0 +1,28 @@
+---
+
+# netmaker_yq_downloads: 'https://github.com/mikefarah/yq/releases/download'
+# netmaker_yq_version: 'v4.31.1'
+
+- name: Netmaker | yq | Check if yq in path
+  ansible.builtin.command:
+    argv:
+      - which
+      - yq
+    creates: "{{ netmaker_yq_dest }}"
+  failed_when:
+    - __netmaker_yq_check['rc'] not in [0, 1, 2]
+  register: __netmaker_yq_check
+
+- name: Netmaker | yq | Download yq release
+  when: __netmaker_yq_check['rc'] != 0
+  vars:
+    __netmaker_yq_dl_file: "{{ netmaker_yq_version }}/yq_linux_{{ __netmaker_arch }}"
+    __netmaker_yq_dl_url: "{{ netmaker_yq_downloads }}/{{ __netmaker_yq_dl_file }}"
+  ansible.builtin.get_url:
+    url: "{{ __netmaker_yq_dl_url }}"
+    dest: "{{ netmaker_yq_dest }}"
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: '0755'
+
+...

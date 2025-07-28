@@ -1,0 +1,9 @@
+---
+collections:
+  - name: amazon.aws
+  - name: containers.podman
+  - name: community.docker
+  - name: community.general
+  - name: ../
+    type: dir
+...

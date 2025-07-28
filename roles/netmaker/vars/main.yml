@@ -1,0 +1,164 @@
+---
+
+# Package 'yq' settings
+netmaker_yq_downloads: 'https://github.com/mikefarah/yq/releases/download'
+netmaker_yq_dest: '/usr/bin/yq'
+
+# Set to latest if you want existing dependencies updated
+netmaker_package_state: present
+netmaker_downloads: "https://github.com/gravitl/netmaker/releases/download"
+netmaker_nmctl_path: '/usr/bin/nmctl'
+netmaker_nc_downloads: "https://github.com/gravitl/netclient/releases/download"
+netmaker_nc_path: "{{ netmaker_dir['path'] }}/netclient"
+
+# These are packages that are needed for ansible automation
+netmaker_ansible_extra_packages:
+  noble:
+    - python3-packaging
+    - which
+  bookworm:
+    - python3-packaging
+    - which
+  bullseye:
+    - python3-packaging
+    # Contains the 'which' package
+    - debianutils
+  CentOS:
+    - dnf-plugins-core
+    - which
+  Fedora:
+    - dnf-plugins-core
+    - which
+  RedHat:
+    - dnf-plugins-core
+    - which
+  Amazon:
+    - dnf-plugins-core
+    - which
+
+netmaker_supported_os:
+  - CentOS
+  - Fedora
+  - RedHat
+  - Amazon
+  - Archlinux
+  - FreeBSD
+  - Alpine
+  - Debian
+  - Ubuntu
+
+netmaker_docker_os_map:
+  Fedora: 'fedora'
+  CentOS: 'centos'
+  RedHat: 'rhel'
+  Amazon: 'centos'
+
+netmaker_package_manager:
+  dnf:
+    - CentOS
+    - Fedora
+    - RedHat
+    - Amazon
+  pacman:
+    - Archlinux
+  pkgng:
+    - FreeBSD
+  apk:
+    - Alpine
+  apt:
+    - Debian
+    - Ubuntu
+
+netmaker_package_deps:
+  CentOS:
+    - wget
+    - git
+    - wireguard-tools
+    - jq
+    - bind-utils
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - docker-buildx-plugin
+    - docker-compose-plugin
+    - grep
+    - gawk
+  Amazon:
+    - git
+    - wireguard-tools
+    - bind-utils
+    - jq
+    - docker
+    - grep
+    - gawk
+  Fedora:
+    - wget
+    - git
+    - wireguard-tools
+    - bind-utils
+    - jq
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - docker-buildx-plugin
+    - docker-compose-plugin
+    - grep
+    - gawk
+  RedHat:
+    - wget
+    - git
+    - wireguard-tools
+    - jq
+    - bind-utils
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - docker-buildx-plugin
+    - docker-compose-plugin
+    - grep
+    - gawk
+  Archlinux:
+    - git
+    - wireguard-tools
+    - dnsutils
+    - jq
+    - docker.io
+    - docker-compose
+    - grep
+    - gawk
+  FreeBSD:
+    - git
+    - wireguard
+    - wget
+    - jq
+    - docker.io
+    - docker-compose
+    - grep
+    - gawk
+  Alpine: "git, wireguard, jq, docker.io, docker-compose, grep, gawk"
+  Debian:
+    - git
+    - wireguard-tools
+    - dnsutils
+    - jq
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - docker-buildx-plugin
+    - docker-compose-plugin
+    - grep
+    - gawk
+  Ubuntu:
+    - git
+    - wireguard-tools
+    - dnsutils
+    - jq
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - docker-buildx-plugin
+    - docker-compose-plugin
+    - grep
+    - gawk
+
+...

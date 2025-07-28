@@ -1,0 +1,56 @@
+---
+
+- name: Netmaker | Apt | Install extra packages (apt)
+  when:
+    - netmaker_extra_packages is defined
+    - netmaker_extra_packages | length > 0
+  ansible.builtin.apt:
+    name: "{{ netmaker_extra_packages }}"
+    state: "{{ netmaker_package_state }}"
+
+- name: Netmaker | Apt | Install ansible extra packages (apt)
+  when: __netmaker_os_release in netmaker_ansible_extra_packages
+  ansible.builtin.apt:
+    name: "{{ netmaker_ansible_extra_packages[__netmaker_os_release] }}"
+    state: "{{ netmaker_package_state }}"
+
+- name: Netmaker | Apt | Install base packages
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+    state: "{{ netmaker_package_state }}"
+    update_cache: true
+
+- name: Netmaker | Apt | Ensure keyring directory exists
+  ansible.builtin.file:
+    path: '/etc/apt/keyrings'
+    state: directory
+    mode: '0755'
+    owner: 'root'
+    group: 'root'
+
+- name: Netmaker | Apt | Add Docker keyring
+  vars:
+    __netmaker_dist_l: "{{ __netmaker_os_dist | lower }}"
+  ansible.builtin.get_url:
+    url: "https://download.docker.com/linux/{{ __netmaker_dist_l }}/gpg"
+    dest: /etc/apt/keyrings/docker.asc
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: '0644'
+
+- name: Netmaker | Apt | Add Docker repository
+  ansible.builtin.apt_repository:
+    repo: >
+      deb [arch={{ __netmaker_arch }} signed-by=/etc/apt/keyrings/docker.asc]
+      https://download.docker.com/linux/{{ __netmaker_os_dist | lower }}
+      {{ __netmaker_os_release }} stable
+    state: present
+
+- name: Netmaker | Apt | Install netmaker dependencies (apt)
+  ansible.builtin.apt:
+    name: "{{ __netmaker_system_packages }}"
+    state: "{{ netmaker_package_state }}"
+    update_cache: true
+...

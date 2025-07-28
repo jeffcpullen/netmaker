@@ -1,0 +1,20 @@
+---
+
+- name: Netmaker | Docker | Start and enable docker
+  when: __netmaker_os_family == 'RedHat'
+  ansible.builtin.systemd:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Netmaker | docker | Docker compose up
+  community.docker.docker_compose_v2:
+    project_src: "{{ netmaker_dir['path'] }}"
+    state: present
+  register: __netmaker_docker_compose
+
+- name: Netmaker | docker | Debug docker compose up
+  ansible.builtin.debug:
+    var: __netmaker_docker_compose
+
+...

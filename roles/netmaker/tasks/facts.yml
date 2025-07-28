@@ -1,0 +1,94 @@
+---
+
+- name: Netmaker | facts | Generate API password when not set
+  when:
+    - netmaker_api_password is not defined or
+      netmaker_api_password | length < 1
+  ansible.builtin.set_fact:
+    netmaker_api_password: >-
+      {{
+        lookup('community.general.random_string',
+        upper=false,
+        numbers=false,
+        special=false,
+        length=30
+        )
+      }}
+
+- name: Netmaker | facts | Generate MQ password when not set
+  when:
+    - netmaker_mq_password is not defined or
+      netmaker_mq_password | length < 1
+  ansible.builtin.set_fact:
+    netmaker_mq_password: >-
+      {{
+        lookup('community.general.random_string',
+        upper=false,
+        numbers=false,
+        special=false,
+        length=30
+        )
+      }}
+
+- name: Netmaker | facts | Debug API password
+  ansible.builtin.debug:
+    var: netmaker_api_password
+    verbosity: 3
+
+- name: Netmaker | facts | Debug MQ password
+  ansible.builtin.debug:
+    var: netmaker_mq_password
+    verbosity: 3
+
+- name: Netmaker | facts | Debug default ip address
+  ansible.builtin.debug:
+    var: ansible_default_ipv4['address']
+    verbosity: 3
+
+- name: Netmaker | facts | Debug all ip addresses
+  ansible.builtin.debug:
+    var: ansible_all_ipv4_addresses
+    verbosity: 3
+
+- name: Netmaker | facts | Debug default ipv6 address
+  ansible.builtin.debug:
+    var: ansible_default_ipv6['address'] | default('', true)
+    verbosity: 3
+
+- name: Netmaker | facts | Get IPV4 address
+  ansible.builtin.uri:
+    url: https://api.ipify.org
+    return_content: true
+  register: __netmaker_facts_public_ipv4
+
+- name: Netmaker | facts | Extract IPV4 address
+  ansible.builtin.set_fact:
+    __netmaker_facts_public_ipv4: "{{ __netmaker_facts_public_ipv4['content'] | default('', true) }}"
+
+- name: Netmaker | facts | Debug public IPV4 address
+  when: __netmaker_facts_public_ipv4 is defined
+  ansible.builtin.debug:
+    var: __netmaker_facts_public_ipv4
+
+- name: Netmaker | facts | Find public IPV6 address
+  when:
+    - ansible_default_ipv6 is defined
+  block:
+
+    - name: Netmaker | facts | Get IPV6 address
+      ansible.builtin.uri:
+        url: https://api6.ipify.org
+        return_content: true
+        status_code:
+          - 200
+          - -1
+      register: __netmaker_facts_public_ipv6
+
+    - name: Netmaker | facts | Extract IPV4 address
+      ansible.builtin.set_fact:
+        __netmaker_facts_public_ipv6: "{{ __netmaker_facts_public_ipv6['content'] | default('', true) }}"
+
+    - name: Netmaker | facts | Debug public IPV6 address
+      ansible.builtin.debug:
+        var: __netmaker_facts_public_ipv6
+...

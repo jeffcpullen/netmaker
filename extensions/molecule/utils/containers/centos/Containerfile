@@ -1,0 +1,9 @@
+---
+ARG TAG=9
+FROM quay.io/centos/centos:${TAG}
+ARG PACKAGES="python3"
+
+RUN dnf update -y && \
+    dnf install -y ${PACKAGES} && \
+    dnf clean all && \
+    rm -rf /var/cache/dnf

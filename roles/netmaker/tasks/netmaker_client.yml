@@ -1,0 +1,37 @@
+---
+
+- name: Netmaker | netmaker_client | Download Netmaker client
+  vars:
+    __netmaker_dl_file: "{{ netmaker_version }}/nmctl-linux-{{ __netmaker_arch }}"
+    __netmaker_dl_url: "{{ netmaker_downloads }}/{{ __netmaker_dl_file }}"
+  ansible.builtin.get_url:
+    url: "{{ __netmaker_dl_url }}"
+    dest: "{{ netmaker_nmctl_path }}"
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: '0744'
+
+- name: Netmaker | netmaker_client | Configure Netmaker default context
+  ansible.builtin.command: "{{ netmaker_nmctl_path }} context set default
+    --endpoint='https://api.{{ netmaker_base_domain }}'
+    --master_key='{{ netmaker_api_password }}'"
+
+- name: Netmaker | netmaker_client | Netmaker use default context
+  ansible.builtin.command: "{{ netmaker_nmctl_path }} context use default"
+
+- name: Netmaker | netmaker_client | Test authorization
+  ansible.builtin.command: "{{ netmaker_nmctl_path }} network list"
+  register: __netmaker_nmctl_test
+  failed_when: "'unauthorized' in __netmaker_nmctl_test['stderr']"
+
+# 	echo "using server api.$NETMAKER_BASE_DOMAIN"
+# 	echo "using master key $MASTER_KEY"
+# 	nmctl context set default --endpoint="https://api.$NETMAKER_BASE_DOMAIN" --master_key="$MASTER_KEY"
+# 	nmctl context use default
+# 	RESP=$(nmctl network list)
+# 	if [[ $RESP == *"unauthorized"* ]]; then
+# 		echo "Unable to properly configure NMCTL, exiting..."
+# 		exit 1
+# 	fi
+
+...

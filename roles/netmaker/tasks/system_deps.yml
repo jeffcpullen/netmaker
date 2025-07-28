@@ -1,0 +1,53 @@
+---
+
+- name: Netmaker | system_deps | pkgng
+  when: __netmaker_os_dist in netmaker_package_manager['pkgng']
+  block:
+
+    - name: Netmaker | system_deps | Install extra packages (pkgng)
+      when:
+        - netmaker_extra_packages is defined
+        - netmaker_extra_packages | length > 0
+      community.general.pkgng:
+        name: "{{ netmaker_extra_packages }}"
+        state: latest
+
+    - name: Netmaker | system_deps | Install system dependencies (pkgng)
+      community.general.pkgng:
+        name: "{{ __netmaker_system_packages }}"
+        state: latest
+
+- name: Netmaker | system_deps | pacman
+  when: __netmaker_os_dist in netmaker_package_manager['pacman']
+  block:
+
+    - name: Netmaker | system_deps | Install system dependencies (pacman)
+      when:
+        - netmaker_extra_packages is defined
+        - netmaker_extra_packages | length > 0
+      community.general.pacman:
+        name: "{{ netmaker_extra_packages }}"
+        state: "{{ netmaker_package_state }}"
+
+    - name: Netmaker | system_deps | Install system dependencies (pacman)
+      community.general.pacman:
+        name: "{{ __netmaker_system_packages }}"
+        state: "{{ netmaker_package_state }}"
+
+- name: Netmaker | system_deps | apk
+  when: __netmaker_os_dist in netmaker_package_manager['apk']
+  block:
+
+    - name: Netmaker | system_deps | Install system dependencies (apk)
+      when:
+        - netmaker_extra_packages is defined
+        - netmaker_extra_packages | length > 0
+      community.general.apk:
+        name: "{{ netmaker_extra_packages }}"
+        state: "{{ netmaker_package_state }}"
+
+    - name: Netmaker | system_deps | Install system dependencies (apk)
+      community.general.apk:
+        name: "{{ __netmaker_system_packages }}"
+        state: "{{ netmaker_package_state }}"
+...
