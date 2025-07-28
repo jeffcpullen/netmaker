@@ -63,12 +63,12 @@
 
 - name: Netmaker | facts | Extract IPV4 address
   ansible.builtin.set_fact:
-    __netmaker_facts_public_ipv4: "{{ __netmaker_facts_public_ipv4['content'] | default('', true) }}"
+    netmaker_server_host: "{{ __netmaker_facts_public_ipv4['content'] | default('', true) }}"
 
 - name: Netmaker | facts | Debug public IPV4 address
   when: __netmaker_facts_public_ipv4 is defined
   ansible.builtin.debug:
-    var: __netmaker_facts_public_ipv4
+    var: netmaker_server_host
 
 - name: Netmaker | facts | Find public IPV6 address
   when:
@@ -86,9 +86,9 @@
 
     - name: Netmaker | facts | Extract IPV4 address
       ansible.builtin.set_fact:
-        __netmaker_facts_public_ipv6: "{{ __netmaker_facts_public_ipv6['content'] | default('', true) }}"
+        netmaker_server_host_ipv6: "{{ __netmaker_facts_public_ipv6['content'] | default('', true) }}"
 
     - name: Netmaker | facts | Debug public IPV6 address
       ansible.builtin.debug:
-        var: __netmaker_facts_public_ipv6
+        var: netmaker_server_host_ipv6
 ...
