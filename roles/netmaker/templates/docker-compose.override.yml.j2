@@ -1,7 +1,9 @@
+{% if netmaker_install_prometheus or netmaker_install_grafana or netmaker_install_netmaker_exporter %}
 version: "3.4"
 
 services:
-
+{% endif %}
+{% if netmaker_install_prometheus %}
   prometheus:
     container_name: prometheus
     image: gravitl/netmaker-prometheus:latest
@@ -14,7 +16,9 @@ services:
       - prometheus_data:/prometheus
     depends_on:
       - netmaker
+{% endif %}
 
+{% if netmaker_install_grafana %}
   grafana:
     container_name: grafana
     image: gravitl/netmaker-grafana:latest
@@ -32,7 +36,9 @@ services:
     depends_on:
       - prometheus
       - netmaker
+{% endif %}
 
+{% if netmaker_install_netmaker_exporter %}
   netmaker-exporter:
     container_name: netmaker-exporter
     image: gravitl/netmaker-exporter:latest
@@ -47,7 +53,14 @@ services:
     restart: always
     depends_on:
       - netmaker
+{% endif %}
 
+{% if netmaker_install_prometheus or netmaker_install_grafana %}
 volumes:
+{% endif %}
+{% if netmaker_install_prometheus %}
   prometheus_data: { }
+{% endif %}
+{% if netmaker_install_grafana %}
   grafana_data: { }
+{% endif %}
