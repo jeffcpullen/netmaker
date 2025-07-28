@@ -74,13 +74,13 @@
   ansible.builtin.include_tasks:
     file: facts.yml
 
-# - name: Netmaker | Main | Install netmaker configurations
-#   ansible.builtin.include_tasks:
-#     file: dl_netmaker_configs.yml
+- name: Netmaker | Main | Install netmaker configurations
+  ansible.builtin.include_tasks:
+    file: dl_netmaker_configs.yml
 
-# - name: Netmaker | Main | Update env variable content
-#   ansible.builtin.include_tasks:
-#     file: load_envs.yml
+- name: Netmaker | Main | Update env variable content
+  ansible.builtin.include_tasks:
+    file: load_envs.yml
 
 # - name: Netmaker | Main | Start Netmaker docker compose
 #   ansible.builtin.include_tasks:
