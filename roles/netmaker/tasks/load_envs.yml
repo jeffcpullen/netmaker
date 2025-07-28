@@ -103,4 +103,20 @@
     owner: "{{ netmaker_user }}"
     group: "{{ netmaker_group }}"
     mode: "{{ netmaker_mode }}"
+
+- name: "Netmaker | load_envs | Update docker-compose.yml file"
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ netmaker_docker_compose_config_path }}"
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: "{{ netmaker_mode }}"
+
+- name: "Netmaker | load_envs | Update docker-compose.override.yml file"
+  ansible.builtin.template:
+    src: docker-compose.override.yml.j2
+    dest: "{{ netmaker_docker_compose_override_config_path }}"
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: "{{ netmaker_mode }}"
 ...
