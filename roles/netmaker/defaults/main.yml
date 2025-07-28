@@ -67,6 +67,7 @@ netmaker_install_core: true
 netmaker_install_metrics: true
 netmaker_install_prometheus: true
 netmaker_install_grafana: true
+netmaker_install_caddy: true
 
 # The email used for ACME certificate registration
 netmaker_domain_registration_email: ''
@@ -171,4 +172,27 @@ netmaker_install_netclient: true
 # these will be installed to all hosts targetted
 netmaker_extra_packages: []
 
+netmaker_server_firewall_rules:
+  - comment: 'Allow HTTPS traffic for secure web connections
+      (Caddy, Dashboard, REST API)'
+    proto: tcp
+    port: 443
+    rule: 'allow'
+  - comment: 'Allow HTTP traffic for Caddy, which uses port
+      80 to generate SSL/TLS certificates automatically '
+    proto: tcp
+    port: 80
+    rule: 'allow'
+  - comment: 'Allow WireGuard VPN traffic on UDP port 51821 for
+      secure peer communication'
+    proto: udp
+    port: 51821
+    rule: 'allow'
+  - comment: 'Allow WireGuard VPN traffic on UDP port 51821 for
+      secure peer communication'
+    proto: udp
+    port: 443
+    rule: 'allow'
+  - comment: 'Only log blocked connections'
+    logging: 'low'
 ...

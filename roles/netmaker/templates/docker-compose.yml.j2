@@ -40,6 +40,7 @@ services:
       - "netmaker:api"
     restart: always
 
+{% if netmaker_install_caddy %}
   caddy:
     image: caddy:$CADDY_SERVER_IMAGE_TAG
     container_name: caddy
@@ -54,6 +55,7 @@ services:
     ports:
       - "80:80/tcp"
       - "443:443/tcp"
+{% endif %}
 
   coredns:
     #network_mode: host

@@ -15,7 +15,7 @@
     dest: "{{ __netmaker_dl_config['dest'] }}"
     owner: "{{ __netmaker_dl_config['user'] | default(netmaker_user, true) }}"
     group: "{{ __netmaker_dl_config['group'] | default(netmaker_group, true) }}"
-    mode: "{{ __netmaker_dl_config['group'] | default(netmaker_mode, true) }}"
+    mode: "{{ __netmaker_dl_config['mode'] | default(netmaker_mode, true) }}"
   loop: "{{ netmaker_configs }}"
   loop_control:
     loop_var: __netmaker_dl_config
