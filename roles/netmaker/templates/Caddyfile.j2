@@ -1,13 +1,15 @@
+{% if netmaker_domain_registration_email is defined %}
 {
-	email {$NM_EMAIL}
+	email {{ netmaker_domain_registration_email }}
 }
+{% endif %}
 
 # Dashboard
-https://dashboard.{$NM_DOMAIN} {
+https://dashboard.{{ netmaker_base_domain }} {
 	# Apply basic security headers
 	header {
-		# Enable cross origin access to *.{$NM_DOMAIN}
-		Access-Control-Allow-Origin *.{$NM_DOMAIN}
+		# Enable cross origin access to *.{{ netmaker_base_domain }}
+		Access-Control-Allow-Origin *.{{ netmaker_base_domain }}
 		# Enable HTTP Strict Transport Security (HSTS)
 		Strict-Transport-Security "max-age=31536000;"
 		# Enable cross-site filter (XSS) and tell browser to block detected attacks
@@ -24,12 +26,12 @@ https://dashboard.{$NM_DOMAIN} {
 }
 
 # API
-https://api.{$NM_DOMAIN} {
+https://api.{{ netmaker_base_domain }} {
 	reverse_proxy http://netmaker:8081
 }
 
 # MQ
-broker.{$NM_DOMAIN} {
+broker.{{ netmaker_base_domain }} {
 	@ws {
 			header Connection *Upgrade*
 			header Upgrade websocket
@@ -40,21 +42,21 @@ broker.{$NM_DOMAIN} {
 {% if netmaker_install_type == 'pro' %}
 {% if netmaker_install_metrics %}
 # Netmaker Exporter
-https://netmaker-exporter.{$NM_DOMAIN} {
+https://netmaker-exporter.{{ netmaker_base_domain }} {
 	reverse_proxy http://netmaker-exporter:8085
 }
 {% endif %}
 
 {% if netmaker_install_prometheus %}
 # Prometheus
-https://prometheus.{$NM_DOMAIN} {
+https://prometheus.{{ netmaker_base_domain }} {
 	reverse_proxy http://prometheus:9090
 }
 {% endif %}
 
 {% if netmaker_install_grafana %}
 # Grafana
-https://grafana.{$NM_DOMAIN} {
+https://grafana.{{ netmaker_base_domain }} {
 	reverse_proxy http://grafana:3000
 }
 {% endif %}
