@@ -72,6 +72,7 @@
       EMAIL_SENDER_ADDR: "{{ netmaker_email_sender_address | default(omit, true) }}"
       EMAIL_SENDER_USER: "{{ netmaker_email_sender_user | default(omit, true) }}"
       EMAIL_SENDER_PASSWORD: "{{ netmaker_email_sender_password | default(omit, true) }}"
+      CADDY_SERVER_IMAGE_TAG: "{{ netmaker_caddy_image_tag }}"
   ansible.builtin.include_tasks:
     file: save_config.yml
 

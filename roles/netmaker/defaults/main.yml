@@ -10,6 +10,8 @@ netmaker_server_image_tag: 'v1.0.0'
 # Netmaker settings
 netmaker_version: 'v1.0.0'
 
+# Caddy settings
+netmaker_caddy_image_tag: '2.8.4'
 # Dependency settings
 netmaker_yq_version: 'v4.31.1'
 
