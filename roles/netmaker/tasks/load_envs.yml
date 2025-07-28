@@ -88,7 +88,7 @@
   ansible.builtin.include_tasks:
     file: save_config.yml
 
-- name: "Netmaker | load_envs | Write env variables to {{ netmaker_config_path }}"
+- name: "Netmaker | load_envs | Update netmaker.env file"
   ansible.builtin.template:
     src: netmaker.env.j2
     dest: "{{ netmaker_config_path }}"
@@ -96,4 +96,11 @@
     group: "{{ netmaker_group }}"
     mode: "{{ netmaker_mode }}"
 
+- name: "Netmaker | load_envs | Update Caddyfile file"
+  ansible.builtin.template:
+    src: Caddyfile.j2
+    dest: "{{ netmaker_caddy_config_path }}"
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: "{{ netmaker_mode }}"
 ...
