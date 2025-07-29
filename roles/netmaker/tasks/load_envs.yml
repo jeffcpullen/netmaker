@@ -89,6 +89,20 @@
   ansible.builtin.include_tasks:
     file: save_config.yml
 
+- name: Netmaker | load_envs | Save env variables when postgresql enabled
+  when:
+    - netmaker_database == 'postgres'
+  vars:
+    __netmaker_update_config:
+      SQL_HOST: "{{ netmaker_sql_host | default(omit, true) }}"
+      SQL_PORT: "{{ netmaker_sql_port | default(omit, true) }}"
+      SQL_DB: "{{ netmaker_sql_db | default(omit, true) }}"
+      SQL_USER: "{{ netmaker_sql_user | default(omit, true) }}"
+      SQL_PASS: "{{ netmaker_sql_pass | default(omit, true) }}"
+      SQL_SSL_MODE: "{{ netmaker_sql_ssl_mode | default(omit, true) }}"
+  ansible.builtin.include_tasks:
+    file: save_config.yml
+
 - name: "Netmaker | load_envs | Update netmaker.env file"
   ansible.builtin.template:
     src: netmaker.env.j2

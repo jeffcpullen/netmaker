@@ -101,7 +101,6 @@ netmaker_netclient_auto_update: 'enabled'
 netmaker_api_port: 8081
 netmaker_cors_allowed_origin: '*'
 netmaker_display_keys: 'on'
-netmaker_database: 'sqlite'
 netmaker_server_broker_endpoint: 'ws://mq:1883'
 netmaker_verbosity: 1
 netmaker_debug: 'off'
@@ -123,6 +122,20 @@ netmaker_smtp_port: 587
 netmaker_email_sender_address:
 netmaker_email_sender_user:
 netmaker_email_sender_password:
+
+## DATABASE SETTINGS ##
+netmaker_database: 'sqlite'
+# Needed when netmaker_database = postgres
+netmaker_sql_host:
+netmaker_sql_port: 5432
+# Database name
+netmaker_sql_db:
+netmaker_sql_user: netmaker
+# Password to connect to the database
+netmaker_sql_pass:
+# Sets sslmode psql settings (verify-ca or verify-full)
+netmaker_sql_ssl_mode: verify-full
+
 #### Automation Preferences ####
 ## These are not generally needed
 
