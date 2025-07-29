@@ -22,8 +22,6 @@ your collection description
 
 ### [netmaker](http://example.com/repository/-/tree/main/roles/netmaker)
 
-### [run](http://example.com/repository/-/tree/main/roles/run)
-
 ## Roles vars
 
 # [netmaker](http://example.com/repository/-/tree/main/roles/netmaker)
@@ -311,39 +309,6 @@ Description: Not available.
 | [netmaker_package_deps.Ubuntu.8](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L160)   | str   | `docker-compose-plugin` |    
 | [netmaker_package_deps.Ubuntu.9](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L161)   | str   | `grep` |    
 | [netmaker_package_deps.Ubuntu.10](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L162)   | str   | `gawk` |    
-
-# [run](http://example.com/repository/-/tree/main/roles/run)
-## run Description:
-jeffpullen.netmaker run Role
-
-
-
-
-<details>
-<summary><b>🧩 run Argument Specifications in meta/argument_specs</b></summary>
-
-#### Key: main
-**Description**: Role description.
-
-
-  - **my_variable**
-    - **Required**: false
-    - **Type**: str
-    - **Default**: default_value
-    - **Description**: A simple string argument for demonstration.
-  
-  
-  
-
-
-
-</details>
-
-
-
-
-
-
 
 ## Metadata
 
