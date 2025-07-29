@@ -1,0 +1,32 @@
+---
+
+- name: Netmaker | setup_netclient | Download Netclient
+  vars:
+    __netmaker_nc_dl_file: "{{ netmaker_nc_version }}/netclient-linux-{{ __netmaker_arch }}"
+    __netmaker_nc_dl_url: "{{ netmaker_nc_downloads }}/{{ __netmaker_nc_dl_file }}"
+  ansible.builtin.get_url:
+    url: "{{ __netmaker_nc_dl_url }}"
+    dest: "{{ netmaker_nc_path }}"
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: "0750"
+
+- name: Netmaker | setup_netclient | Install and configure Netclient
+  block:
+
+    - name: Netmaker | setup_netclient | Run netclient install
+      ansible.builtin.command:
+        cmd: "{{ netmaker_nc_path }} install"
+        creates: /usr/sbin/netclient
+
+    - name: Netmaker | setup_netclient | Netclient join
+      ansible.builtin.command:
+        cmd: "{{ netmaker_nc_path }} join -t {{ __netmaker_enrollment_token }}"
+        creates: /etc/netclient/nodes.json
+
+    - name: Netmaker | setup_netclient | Netclient join wait to complete
+      ansible.builtin.wait_for:
+        path: /etc/netclient/nodes.json
+        state: present
+
+...

@@ -30,6 +30,21 @@
         )
       }}
 
+- name: Netmaker | facts | Generate grafana password when not set
+  when:
+    - netmaker_grafana_admin_password is not defined or
+      netmaker_grafana_admin_password | length < 1
+  ansible.builtin.set_fact:
+    netmaker_grafana_admin_password: >-
+      {{
+        lookup('community.general.random_string',
+        upper=false,
+        numbers=false,
+        special=false,
+        length=30
+        )
+      }}
+
 - name: Netmaker | facts | Debug API password
   ansible.builtin.debug:
     var: netmaker_api_password

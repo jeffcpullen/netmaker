@@ -1,0 +1,65 @@
+---
+
+- name: Netmaker | configure_netclient | Read node ID
+  ansible.builtin.command:
+    cmd: jq -r .netmaker.id /etc/netclient/nodes.json
+  register: __netmaker_netclient_node_id
+  failed_when:
+    - __netmaker_netclient_node_id['rc'] != 0
+    - __netmaker_netclient_node_id['rc'] != 5
+
+- name: Netmaker | configure_netclient | Debug netclient node id
+  ansible.builtin.set_fact:
+    __netmaker_netclient_node_id: "{{ __netmaker_netclient_node_id['stdout'] }}"
+
+- name: Netmaker | configure_netclient | Read host ID
+  ansible.builtin.command:
+    cmd: jq -r .id /etc/netclient/netclient.json
+  register: __netmaker_netclient_host_id
+  failed_when:
+    - __netmaker_netclient_host_id['rc'] != 0
+    - __netmaker_netclient_host_id['rc'] != 5
+
+- name: Netmaker | configure_netclient | Debug netclient host id
+  ansible.builtin.set_fact:
+    __netmaker_netclient_host_id: "{{ __netmaker_netclient_host_id['stdout'] }}"
+
+- name: Netmaker | configure_netclient | Check if host is default
+  ansible.builtin.command:
+    cmd: "jq -r '. | select(.id==\"{{ __netmaker_netclient_host_id }}\") | .isdefault' /etc/netclient/netclient.json"
+  register: __netmaker_netclient_host_default_check
+  failed_when:
+    - __netmaker_netclient_host_default_check['rc'] != 0
+    - __netmaker_netclient_host_default_check['rc'] != 5
+
+- name: Netmaker | configure_netclient | Set as default host
+  when: not ( __netmaker_netclient_host_default_check['stdout'] | default(false) | bool )
+  ansible.builtin.command:
+    cmd: "{{ netmaker_nmctl_path }} host update {{ __netmaker_netclient_host_id }} --default"
+
+- name:  Netmaker | configure_netclient | Pause for 5 seconds to build app cache
+  when: not ( __netmaker_netclient_host_default_check | default(false) | bool )
+  ansible.builtin.pause:
+    seconds: 5
+
+- name: Netmaker | configure_netclient | Create remote access gateway
+  ansible.builtin.command:
+    cmd: "nmctl node create_remote_access_gateway netmaker {{ __netmaker_netclient_node_id }}"
+  register: __netmaker_conf_netclient_crag
+  failed_when:
+    - __netmaker_conf_netclient_crag['rc'] != 0
+    - "'node is already acting as a relay' not in __netmaker_conf_netclient_crag['stderr']"
+
+- name: Netmaker | configure_netclient | Configure failover (pro only)
+  when: netmaker_install_type == 'pro'
+  ansible.builtin.uri:
+    url: "https://api.{{ netmaker_base_domain }}/api/v1/node/{{ __netmaker_netclient_node_id }}/failover"
+    method: POST
+    headers:
+      Authorization: "Bearer {{ netmaker_api_password }}"
+      Content-Type: "application/json"
+    body_format: json
+    return_content: true
+  register: __netmaker_setup_list_enrollment_keys
+
+...

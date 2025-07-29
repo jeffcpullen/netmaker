@@ -55,7 +55,7 @@ netmaker_server_host: ''
 # netmaker_default_domain:
 
 # Enables DNS Mode, meaning all nodes will set hosts file for private dns settings
-netmaker_manage_dns: true
+netmaker_manage_dns: 'true'
 
 # Pick install type of either 'pro' or 'ce' (community edition)
 netmaker_install_type: 'ce'
@@ -68,6 +68,10 @@ netmaker_install_metrics: true
 netmaker_install_prometheus: true
 netmaker_install_grafana: true
 netmaker_install_caddy: true
+
+netmaker_grafana_admin_user: 'admin'
+# Password will be automatically generated when left undefined
+# netmaker_grafana_admin_password:
 
 # The email used for ACME certificate registration
 netmaker_domain_registration_email: ''
@@ -111,9 +115,9 @@ netmaker_azure_tenant:
 netmaker_oidc_issuer:
 netmaker_exporter_api_port: 8085
 netmaker_jwt_validity_duration: 43200
-netmaker_rac_restrict_to_single_network: false
-netmaker_caching_enabled: true
-netmaker_endpoint_detection: true
+netmaker_rac_restrict_to_single_network: 'false'
+netmaker_caching_enabled: 'true'
+netmaker_endpoint_detection: 'true'
 netmaker_smtp_host: smtp.gmail.com
 netmaker_smtp_port: 587
 netmaker_email_sender_address:

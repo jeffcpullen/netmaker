@@ -17,4 +17,16 @@
   ansible.builtin.debug:
     var: __netmaker_docker_compose
 
+- name: Netmaker | docker | Wait for certificates to be valid
+  ansible.builtin.uri:
+    url: "https://api.{{ netmaker_base_domain }}/api/getip"
+  register: __netmaker_docker_wait_test
+  retries: 20
+  delay: 5
+
+- name: Netmaker | docker | debug wait test
+  ansible.builtin.debug:
+    var: __netmaker_docker_wait_test
+    verbosity: 3
+
 ...

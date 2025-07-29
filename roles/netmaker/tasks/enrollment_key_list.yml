@@ -1,0 +1,20 @@
+---
+- name: Netmaker | setup_mesh | List enrollment keys
+  ansible.builtin.uri:
+    url: https://api.{{ netmaker_base_domain }}/api/v1/enrollment-keys
+    method: GET
+    headers:
+      Authorization: "Bearer {{ netmaker_api_password }}"
+      Content-Type: "application/json"
+    body_format: json
+    return_content: true
+  register: __netmaker_setup_list_enrollment_keys
+
+- name: Netmaker | setup_mesh | Store entitlement key data as variable
+  ansible.builtin.set_fact:
+    __netmaker_entitlement_key_list: "{{ __netmaker_setup_list_enrollment_keys['content'] | from_json }}"
+
+- name: Netmaker | setup_mesh | Debug enrollment keys
+  ansible.builtin.debug:
+    var: __netmaker_entitlement_key_list
+...

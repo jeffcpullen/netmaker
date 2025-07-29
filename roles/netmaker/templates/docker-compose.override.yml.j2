@@ -28,6 +28,8 @@ services:
       # TODO unify with netmaker-exporter
       - PROMETHEUS_HOST=prometheus.${NM_DOMAIN}
       - NETMAKER_METRICS_TARGET=netmaker-exporter.${NM_DOMAIN}
+      - GF_SECURITY_ADMIN_USER='{{ netmaker_grafana_admin_user }}'
+      - GF_SECURITY_ADMIN_PASSWORD='{{ netmaker_grafana_admin_password }}'
     volumes:
       - grafana_data:/var/lib/grafana
     restart: always

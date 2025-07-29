@@ -1,0 +1,52 @@
+---
+
+- name: Netmaker | setup_nmctl | Download Netmaker client
+  vars:
+    __netmaker_dl_file: "{{ netmaker_version }}/nmctl-linux-{{ __netmaker_arch }}"
+    __netmaker_dl_url: "{{ netmaker_downloads }}/{{ __netmaker_dl_file }}"
+  ansible.builtin.get_url:
+    url: "{{ __netmaker_dl_url }}"
+    dest: "{{ netmaker_nmctl_path }}"
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: '0744'
+
+- name: Netmaker | setup_nmctl | Create ~/.netmaker directory
+  ansible.builtin.file:
+    path: "/root/.netmaker"
+    state: directory
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: '0750'
+
+- name: Netmaker | setup_nmctl | Configure Netmaker cli config file
+  ansible.builtin.template:
+    src: netmaker_config.yml.j2
+    dest: "/root/.netmaker/config.yml"
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: '0640'
+
+# - name: Netmaker | setup_nmctl | Configure Netmaker default context
+#   ansible.builtin.command: "{{ netmaker_nmctl_path }} context set default
+#     --endpoint='https://api.{{ netmaker_base_domain }}'
+#     --master_key='{{ netmaker_api_password }}'"
+
+# - name: Netmaker | setup_nmctl | Netmaker use default context
+#   ansible.builtin.command: "{{ netmaker_nmctl_path }} context use default"
+
+- name: Netmaker | setup_nmctl | Test authorization
+  ansible.builtin.command: "{{ netmaker_nmctl_path }} network list -o json"
+  register: __netmaker_nmctl_test
+  changed_when: false
+  failed_when: "'unauthorized' in __netmaker_nmctl_test['stderr'] or
+    __netmaker_nmctl_test['rc'] != 0"
+
+- name: Netmaker | setup_nmctl | Test authorization debug
+  ansible.builtin.set_fact:
+    __netmaker_network_list: "{{ __netmaker_nmctl_test['stdout'] | from_json }}"
+
+- name: Netmaker | setup_mesh | Create netmaker network 1
+  ansible.builtin.debug:
+    var: __netmaker_network_list | selectattr('netid', 'equalto', 'netmaker') | length
+...

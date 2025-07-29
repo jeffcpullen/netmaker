@@ -12,7 +12,7 @@
     - name: Netmaker | Main | Verify that host is running supported operating system
       ansible.builtin.assert:
         that:
-          - "{{ ansible_facts['distribution'] in netmaker_supported_os }}"
+          - ansible_facts['distribution'] in netmaker_supported_os
         fail_msg: "{{ ansible_facts['distribution'] }} is not a supported operating system"
 
     - name: Netmaker | Main | Verify that host is running support architecture
@@ -82,18 +82,27 @@
   ansible.builtin.include_tasks:
     file: load_envs.yml
 
-# - name: Netmaker | Main | Start Netmaker docker compose
-#   ansible.builtin.include_tasks:
-#     file: docker.yml
+- name: Netmaker | Main | Start Netmaker docker compose
+  ansible.builtin.include_tasks:
+    file: docker.yml
 
-# - name: Netmaker | Main | Install Netmaker Client
-#   when: netmaker_install_netmaker
-#   ansible.builtin.include_tasks:
-#     file: netmaker_client.yml
+- name: Netmaker | Main | Install Netmaker Client
+  when: netmaker_install_netmaker
+  ansible.builtin.include_tasks:
+    file: setup_nmctl.yml
 
-# - name: Netmaker | Main | Install Netclient
-#   when: netmaker_install_netclient
-#   ansible.builtin.include_tasks:
-#     file: netclient.yml
+- name: Netmaker | Main | Setup mesh
+  when: netmaker_install_netmaker
+  ansible.builtin.include_tasks:
+    file: setup_mesh.yml
 
+- name: Netmaker | Main | Install Netclient
+  when: netmaker_install_netclient
+  ansible.builtin.include_tasks:
+    file: setup_netclient.yml
+
+- name: Netmaker | Main | Configure Netclient
+  when: netmaker_install_netclient
+  ansible.builtin.include_tasks:
+    file: configure_netclient.yml
 ...

@@ -1,0 +1,85 @@
+---
+
+- name: Netmaker | setup_mesh | Create netmaker network 1
+  ansible.builtin.debug:
+    var: __netmaker_network_list | selectattr('netid', 'equalto', 'netmaker')
+
+# - name: Netmaker | setup_mesh | Get user token
+#   ansible.builtin.uri:
+#     url: https://api.{{ netmaker_base_domain }}/api/users/adm/authenticate
+#     user: your_username
+#     password: "{{ netmaker_api_password }}"
+#     method: POST
+
+- name: Netmaker | setup_mesh | Create netmaker network
+  when: __netmaker_network_list | selectattr('netid', 'equalto', 'netmaker') | length != 1
+  ansible.builtin.uri:
+    url: https://api.{{ netmaker_base_domain }}/api/networks
+    method: POST
+    headers:
+      Authorization: "Bearer {{ netmaker_api_password }}"
+      Content-Type: "application/json"
+    body_format: json
+    body:
+      addressrange: "100.64.0.0/16"
+      allowmanualsignup: "no"
+      defaultacl: "yes"
+      defaultinterface: "nm-netmaker"
+      isipv4: "yes"
+      isipv6: "no"
+      netid: "netmaker"
+    status_code: 200
+  register: __netmaker_setup_mesh_create
+
+- name: Netmaker | setup_mesh | Debug network create
+  when: not __netmaker_setup_mesh_create['skipped']
+  ansible.builtin.debug:
+    var: __netmaker_setup_mesh_create
+
+- name: Netmaker | setup_mesh | Gather enrollment keys
+  ansible.builtin.include_tasks:
+    file: enrollment_key_list.yml
+
+- name: Netmaker | setup_mesh | Create netmaker entitlement key
+  ansible.builtin.uri:
+    url: https://api.{{ netmaker_base_domain }}/api/v1/enrollment-keys
+    method: POST
+    headers:
+      Authorization: "Bearer {{ netmaker_api_password }}"
+      Content-Type: "application/json"
+    body_format: json
+    body:
+      networks: ['netmaker']
+      tags: ['netmaker']
+      unlimited: true
+    status_code:
+      - 200
+      - 400
+  register: __netmaker_setup_entitlement_key
+  changed_when:
+    - "'key names must be unique' not in __netmaker_setup_entitlement_key['json']['Message']"
+
+- name: Netmaker | setup_mesh | Debug enrollment keys
+  ansible.builtin.debug:
+    var: __netmaker_setup_entitlement_key['json']
+
+- name: Netmaker | setup_mesh | Update enrollment key list
+  when: __netmaker_setup_entitlement_key['changed']
+  ansible.builtin.include_tasks:
+    file: enrollment_key_list.yml
+
+- name: Netmaker | setup_mesh | Store default enrollment token
+  vars:
+    __netmaker_enrollment_token_item: "{{ __netmaker_entitlement_key_list |
+      selectattr('tags', 'contains', 'netmaker') }}"
+  # ansible.builtin.debug:
+  #   var: __netmaker_enrollment_token_item
+  ansible.builtin.set_fact:
+    __netmaker_enrollment_token: "{{ __netmaker_enrollment_token_item[0]['token'] }}"
+
+- name: Netmaker | setup_mesh | Print default enrollment token
+  ansible.builtin.debug:
+    var: __netmaker_enrollment_token
+    verbosity: 3
+
+...
