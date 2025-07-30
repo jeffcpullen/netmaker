@@ -29,6 +29,9 @@
       ansible.builtin.include_tasks:
         file: "{{ ansible_facts['os_family'] }}.yml"
 
+    - name: Netclient | Main | Join netclient using token # noqa: no-changed-when
+      ansible.builtin.command: "netclient join -t {{ netclient_token }}"
+
 - name: Netclient | Main | Netclient Docker installation
   when: netclient_install_method == 'container'
   ansible.builtin.include_tasks:
