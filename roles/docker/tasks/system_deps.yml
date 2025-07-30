@@ -1,0 +1,53 @@
+---
+
+- name: Docker | system_deps | pkgng
+  when: __docker_os_dist in docker_package_manager['pkgng']
+  block:
+
+    - name: Docker | system_deps | Install extra packages (pkgng)
+      when:
+        - docker_extra_packages is defined
+        - docker_extra_packages | length > 0
+      community.general.pkgng:
+        name: "{{ docker_extra_packages }}"
+        state: "{{ docker_package_state }}"
+
+    - name: Docker | system_deps | Install system dependencies (pkgng)
+      community.general.pkgng:
+        name: "{{ __docker_system_packages }}"
+        state: "{{ docker_package_state }}"
+
+- name: Docker | system_deps | pacman
+  when: __docker_os_dist in docker_package_manager['pacman']
+  block:
+
+    - name: Docker | system_deps | Install system dependencies (pacman)
+      when:
+        - docker_extra_packages is defined
+        - docker_extra_packages | length > 0
+      community.general.pacman:
+        name: "{{ docker_extra_packages }}"
+        state: "{{ docker_package_state }}"
+
+    - name: Docker | system_deps | Install system dependencies (pacman)
+      community.general.pacman:
+        name: "{{ __docker_system_packages }}"
+        state: "{{ docker_package_state }}"
+
+- name: Docker | system_deps | apk
+  when: __docker_os_dist in docker_package_manager['apk']
+  block:
+
+    - name: Docker | system_deps | Install system dependencies (apk)
+      when:
+        - docker_extra_packages is defined
+        - docker_extra_packages | length > 0
+      community.general.apk:
+        name: "{{ docker_extra_packages }}"
+        state: "{{ docker_package_state }}"
+
+    - name: Docker | system_deps | Install system dependencies (apk)
+      community.general.apk:
+        name: "{{ __docker_system_packages }}"
+        state: "{{ docker_package_state }}"
+...

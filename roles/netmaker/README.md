@@ -72,78 +72,57 @@ Description: Not available.
 | [netmaker_api_port](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L101)   | int | `8081` |    
 | [netmaker_cors_allowed_origin](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L102)   | str | `*` |    
 | [netmaker_display_keys](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L103)   | str | `on` |    
-| [netmaker_database](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L104)   | str | `sqlite` |    
-| [netmaker_server_broker_endpoint](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L105)   | str | `ws://mq:1883` |    
-| [netmaker_verbosity](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L106)   | int | `1` |    
-| [netmaker_debug](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L107)   | str | `off` |    
-| [netmaker_rest_backend](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L108)   | str | `on` |    
-| [netmaker_disable_remote_ip_check](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L109)   | str | `off` |    
-| [netmaker_telemetry](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L110)   | str | `on` |    
-| [netmaker_auth_provider](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L111)   | NoneType | `None` |    
-| [netmaker_client_id](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L112)   | NoneType | `None` |    
-| [netmaker_client_secret](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L113)   | NoneType | `None` |    
-| [netmaker_azure_tenant](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L114)   | NoneType | `None` |    
-| [netmaker_oidc_issuer](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L115)   | NoneType | `None` |    
-| [netmaker_exporter_api_port](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L116)   | int | `8085` |    
-| [netmaker_jwt_validity_duration](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L117)   | int | `43200` |    
-| [netmaker_rac_restrict_to_single_network](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L118)   | str | `false` |    
-| [netmaker_caching_enabled](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L119)   | str | `true` |    
-| [netmaker_endpoint_detection](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L120)   | str | `true` |    
-| [netmaker_smtp_host](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L121)   | str | `smtp.gmail.com` |    
-| [netmaker_smtp_port](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L122)   | int | `587` |    
-| [netmaker_email_sender_address](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L123)   | NoneType | `None` |    
-| [netmaker_email_sender_user](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L124)   | NoneType | `None` |    
-| [netmaker_email_sender_password](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L125)   | NoneType | `None` |    
-| [netmaker_repo_base](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L131)   | str | `https://raw.githubusercontent.com/gravitl/netmaker/` |    
-| [netmaker_repo_branch](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L132)   | str | `master` |    
-| [netmaker_repo](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L133)   | str | `{{ netmaker_repo_base }}/{{ netmaker_repo_branch }}` |    
-| [netmaker_configs](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L137)   | list | `[]` |    
-| [netmaker_configs.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L154)   | dict | `{}` |    
-| [netmaker_configs.0.**name**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L154)   | str | `default_env` |    
-| [netmaker_configs.0.**dest**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L155)   | str | `{{ netmaker_dir['path'] }}/netmaker.default.env` |    
-| [netmaker_configs.0.**source**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L156)   | str | `{{ netmaker_repo }}/scripts/netmaker.default.env` |    
-| [netmaker_configs.0.**pro_only**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L157)   | bool | `False` |    
-| [netmaker_configs.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L158)   | dict | `{}` |    
-| [netmaker_configs.1.**name**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L158)   | str | `mosquitto_conf` |    
-| [netmaker_configs.1.**dest**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L159)   | str | `{{ netmaker_dir['path'] }}/mosquitto.conf` |    
-| [netmaker_configs.1.**source**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L160)   | str | `{{ netmaker_repo }}/docker/mosquitto.conf` |    
-| [netmaker_configs.1.**pro_only**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L161)   | bool | `False` |    
-| [netmaker_configs.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L162)   | dict | `{}` |    
-| [netmaker_configs.2.**name**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L162)   | str | `wait_sh` |    
-| [netmaker_configs.2.**dest**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L163)   | str | `{{ netmaker_dir['path'] }}/wait.sh` |    
-| [netmaker_configs.2.**source**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L164)   | str | `{{ netmaker_repo }}/docker/wait.sh` |    
-| [netmaker_configs.2.**mode**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L165)   | str | `0750` |    
-| [netmaker_configs.2.**pro_only**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L166)   | bool | `False` |    
-| [netmaker_verify_host_requirements](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L169)   | bool | `True` |    
-| [netmaker_install_system_packages](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L170)   | bool | `True` |    
-| [netmaker_install_yq_binary](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L171)   | bool | `True` |    
-| [netmaker_install_netmaker](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L172)   | bool | `True` |    
-| [netmaker_install_netclient](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L173)   | bool | `True` |    
-| [netmaker_extra_packages](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L177)   | list | `[]` |    
-| [netmaker_server_firewall_rules](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L179)   | list | `[]` |    
-| [netmaker_server_firewall_rules.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L180)   | dict | `{}` |    
-| [netmaker_server_firewall_rules.0.**comment**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L180)   | str | `Allow HTTPS traffic for secure web connections (Caddy, Dashboard, REST API)` |    
-| [netmaker_server_firewall_rules.0.**proto**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L182)   | str | `tcp` |    
-| [netmaker_server_firewall_rules.0.**port**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L183)   | int | `443` |    
-| [netmaker_server_firewall_rules.0.**rule**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L184)   | str | `allow` |    
-| [netmaker_server_firewall_rules.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L185)   | dict | `{}` |    
-| [netmaker_server_firewall_rules.1.**comment**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L185)   | str | `Allow HTTP traffic for Caddy, which uses port 80 to generate SSL/TLS certificates automatically` |    
-| [netmaker_server_firewall_rules.1.**proto**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L187)   | str | `tcp` |    
-| [netmaker_server_firewall_rules.1.**port**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L188)   | int | `80` |    
-| [netmaker_server_firewall_rules.1.**rule**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L189)   | str | `allow` |    
-| [netmaker_server_firewall_rules.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L190)   | dict | `{}` |    
-| [netmaker_server_firewall_rules.2.**comment**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L190)   | str | `Allow WireGuard VPN traffic on UDP port 51821 for secure peer communication` |    
-| [netmaker_server_firewall_rules.2.**proto**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L192)   | str | `udp` |    
-| [netmaker_server_firewall_rules.2.**port**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L193)   | int | `51821` |    
-| [netmaker_server_firewall_rules.2.**rule**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L194)   | str | `allow` |    
-| [netmaker_server_firewall_rules.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L195)   | dict | `{}` |    
-| [netmaker_server_firewall_rules.3.**comment**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L195)   | str | `Allow WireGuard VPN traffic on UDP port 51821 for secure peer communication` |    
-| [netmaker_server_firewall_rules.3.**proto**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L197)   | str | `udp` |    
-| [netmaker_server_firewall_rules.3.**port**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L198)   | int | `443` |    
-| [netmaker_server_firewall_rules.3.**rule**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L199)   | str | `allow` |    
-| [netmaker_server_firewall_rules.**4**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L200)   | dict | `{}` |    
-| [netmaker_server_firewall_rules.4.**comment**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L200)   | str | `Only log blocked connections` |    
-| [netmaker_server_firewall_rules.4.**logging**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L201)   | str | `low` |    
+| [netmaker_server_broker_endpoint](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L104)   | str | `ws://mq:1883` |    
+| [netmaker_verbosity](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L105)   | int | `1` |    
+| [netmaker_debug](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L106)   | str | `off` |    
+| [netmaker_rest_backend](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L107)   | str | `on` |    
+| [netmaker_disable_remote_ip_check](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L108)   | str | `off` |    
+| [netmaker_telemetry](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L109)   | str | `on` |    
+| [netmaker_auth_provider](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L110)   | NoneType | `None` |    
+| [netmaker_client_id](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L111)   | NoneType | `None` |    
+| [netmaker_client_secret](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L112)   | NoneType | `None` |    
+| [netmaker_azure_tenant](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L113)   | NoneType | `None` |    
+| [netmaker_oidc_issuer](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L114)   | NoneType | `None` |    
+| [netmaker_exporter_api_port](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L115)   | int | `8085` |    
+| [netmaker_jwt_validity_duration](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L116)   | int | `43200` |    
+| [netmaker_rac_restrict_to_single_network](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L117)   | str | `false` |    
+| [netmaker_caching_enabled](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L118)   | str | `true` |    
+| [netmaker_endpoint_detection](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L119)   | str | `true` |    
+| [netmaker_smtp_host](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L120)   | str | `smtp.gmail.com` |    
+| [netmaker_smtp_port](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L121)   | int | `587` |    
+| [netmaker_email_sender_address](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L122)   | NoneType | `None` |    
+| [netmaker_email_sender_user](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L123)   | NoneType | `None` |    
+| [netmaker_email_sender_password](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L124)   | NoneType | `None` |    
+| [netmaker_database](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L127)   | str | `sqlite` |    
+| [netmaker_sql_host](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L129)   | NoneType | `None` |    
+| [netmaker_sql_port](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L130)   | int | `5432` |    
+| [netmaker_sql_db](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L132)   | NoneType | `None` |    
+| [netmaker_sql_user](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L133)   | str | `netmaker` |    
+| [netmaker_sql_pass](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L135)   | NoneType | `None` |    
+| [netmaker_sql_ssl_mode](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L137)   | str | `verify-full` |    
+| [netmaker_repo_base](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L145)   | str | `https://raw.githubusercontent.com/gravitl/netmaker/` |    
+| [netmaker_repo_branch](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L146)   | str | `master` |    
+| [netmaker_repo](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L147)   | str | `{{ netmaker_repo_base }}/{{ netmaker_repo_branch }}` |    
+| [netmaker_configs](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L151)   | list | `[]` |    
+| [netmaker_configs.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L152)   | dict | `{}` |    
+| [netmaker_configs.0.**name**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L152)   | str | `default_env` |    
+| [netmaker_configs.0.**dest**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L153)   | str | `{{ netmaker_dir['path'] }}/netmaker.default.env` |    
+| [netmaker_configs.0.**source**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L154)   | str | `{{ netmaker_repo }}/scripts/netmaker.default.env` |    
+| [netmaker_configs.0.**pro_only**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L155)   | bool | `False` |    
+| [netmaker_configs.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L156)   | dict | `{}` |    
+| [netmaker_configs.1.**name**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L156)   | str | `mosquitto_conf` |    
+| [netmaker_configs.1.**dest**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L157)   | str | `{{ netmaker_dir['path'] }}/mosquitto.conf` |    
+| [netmaker_configs.1.**source**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L158)   | str | `{{ netmaker_repo }}/docker/mosquitto.conf` |    
+| [netmaker_configs.1.**pro_only**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L159)   | bool | `False` |    
+| [netmaker_configs.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L160)   | dict | `{}` |    
+| [netmaker_configs.2.**name**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L160)   | str | `wait_sh` |    
+| [netmaker_configs.2.**dest**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L161)   | str | `{{ netmaker_dir['path'] }}/wait.sh` |    
+| [netmaker_configs.2.**source**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L162)   | str | `{{ netmaker_repo }}/docker/wait.sh` |    
+| [netmaker_configs.2.**mode**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L163)   | str | `0750` |    
+| [netmaker_configs.2.**pro_only**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L164)   | bool | `False` |    
+| [netmaker_install_yq_binary](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L167)   | bool | `True` |    
+| [netmaker_install_netmaker](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L168)   | bool | `True` |    
+| [netmaker_install_netclient](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/defaults/main.yml#L169)   | bool | `True` |    
 
 
 ### Vars
@@ -155,170 +134,14 @@ Description: Not available.
 |--------------|--------------|-------------|
 | [netmaker_yq_downloads](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L4)   | str | `https://github.com/mikefarah/yq/releases/download` |    
 | [netmaker_yq_dest](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L5)   | str | `/usr/bin/yq` |    
-| [netmaker_package_state](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L8)   | str | `present` |    
-| [netmaker_downloads](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L9)   | str | `https://github.com/gravitl/netmaker/releases/download` |    
-| [netmaker_nmctl_path](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L10)   | str | `/usr/bin/nmctl` |    
-| [netmaker_nc_downloads](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L11)   | str | `https://github.com/gravitl/netclient/releases/download` |    
-| [netmaker_nc_path](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L12)   | str | `{{ netmaker_dir['path'] }}/netclient` |    
-| [netmaker_ansible_extra_packages](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L15)   | dict | `{}` |    
-| [netmaker_ansible_extra_packages.**noble**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L16)   | list | `[]` |    
-| [netmaker_ansible_extra_packages.noble.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L17)   | str | `python3-packaging` |    
-| [netmaker_ansible_extra_packages.noble.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L18)   | str | `which` |    
-| [netmaker_ansible_extra_packages.**bookworm**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L19)   | list | `[]` |    
-| [netmaker_ansible_extra_packages.bookworm.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L20)   | str | `python3-packaging` |    
-| [netmaker_ansible_extra_packages.bookworm.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L21)   | str | `which` |    
-| [netmaker_ansible_extra_packages.**bullseye**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L22)   | list | `[]` |    
-| [netmaker_ansible_extra_packages.bullseye.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L23)   | str | `python3-packaging` |    
-| [netmaker_ansible_extra_packages.bullseye.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L25)   | str | `debianutils` |    
-| [netmaker_ansible_extra_packages.**CentOS**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L26)   | list | `[]` |    
-| [netmaker_ansible_extra_packages.CentOS.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L27)   | str | `dnf-plugins-core` |    
-| [netmaker_ansible_extra_packages.CentOS.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L28)   | str | `which` |    
-| [netmaker_ansible_extra_packages.**Fedora**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L29)   | list | `[]` |    
-| [netmaker_ansible_extra_packages.Fedora.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L30)   | str | `dnf-plugins-core` |    
-| [netmaker_ansible_extra_packages.Fedora.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L31)   | str | `which` |    
-| [netmaker_ansible_extra_packages.**RedHat**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L32)   | list | `[]` |    
-| [netmaker_ansible_extra_packages.RedHat.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L33)   | str | `dnf-plugins-core` |    
-| [netmaker_ansible_extra_packages.RedHat.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L34)   | str | `which` |    
-| [netmaker_ansible_extra_packages.**Amazon**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L35)   | list | `[]` |    
-| [netmaker_ansible_extra_packages.Amazon.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L36)   | str | `dnf-plugins-core` |    
-| [netmaker_ansible_extra_packages.Amazon.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L37)   | str | `which` |    
-| [netmaker_supported_os](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L39)   | list | `[]` |    
-| [netmaker_supported_os.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L40)   | str | `CentOS` |    
-| [netmaker_supported_os.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L41)   | str | `Fedora` |    
-| [netmaker_supported_os.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L42)   | str | `RedHat` |    
-| [netmaker_supported_os.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L43)   | str | `Amazon` |    
-| [netmaker_supported_os.**4**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L44)   | str | `Archlinux` |    
-| [netmaker_supported_os.**5**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L45)   | str | `FreeBSD` |    
-| [netmaker_supported_os.**6**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L46)   | str | `Alpine` |    
-| [netmaker_supported_os.**7**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L47)   | str | `Debian` |    
-| [netmaker_supported_os.**8**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L48)   | str | `Ubuntu` |    
-| [netmaker_docker_os_map](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L50)   | dict | `{}` |    
-| [netmaker_docker_os_map.**Fedora**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L51)   | str | `fedora` |    
-| [netmaker_docker_os_map.**CentOS**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L52)   | str | `centos` |    
-| [netmaker_docker_os_map.**RedHat**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L53)   | str | `rhel` |    
-| [netmaker_docker_os_map.**Amazon**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L54)   | str | `centos` |    
-| [netmaker_package_manager](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L56)   | dict | `{}` |    
-| [netmaker_package_manager.**dnf**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L57)   | list | `[]` |    
-| [netmaker_package_manager.dnf.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L58)   | str | `CentOS` |    
-| [netmaker_package_manager.dnf.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L59)   | str | `Fedora` |    
-| [netmaker_package_manager.dnf.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L60)   | str | `RedHat` |    
-| [netmaker_package_manager.dnf.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L61)   | str | `Amazon` |    
-| [netmaker_package_manager.**pacman**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L62)   | list | `[]` |    
-| [netmaker_package_manager.pacman.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L63)   | str | `Archlinux` |    
-| [netmaker_package_manager.**pkgng**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L64)   | list | `[]` |    
-| [netmaker_package_manager.pkgng.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L65)   | str | `FreeBSD` |    
-| [netmaker_package_manager.**apk**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L66)   | list | `[]` |    
-| [netmaker_package_manager.apk.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L67)   | str | `Alpine` |    
-| [netmaker_package_manager.**apt**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L68)   | list | `[]` |    
-| [netmaker_package_manager.apt.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L69)   | str | `Debian` |    
-| [netmaker_package_manager.apt.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L70)   | str | `Ubuntu` |    
-| [netmaker_package_deps](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L72)   | dict | `{}` |    
-| [netmaker_package_deps.**CentOS**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L73)   | list | `[]` |    
-| [netmaker_package_deps.CentOS.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L74)   | str | `wget` |    
-| [netmaker_package_deps.CentOS.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L75)   | str | `git` |    
-| [netmaker_package_deps.CentOS.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L76)   | str | `wireguard-tools` |    
-| [netmaker_package_deps.CentOS.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L77)   | str | `jq` |    
-| [netmaker_package_deps.CentOS.**4**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L78)   | str | `bind-utils` |    
-| [netmaker_package_deps.CentOS.**5**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L79)   | str | `docker-ce` |    
-| [netmaker_package_deps.CentOS.**6**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L80)   | str | `docker-ce-cli` |    
-| [netmaker_package_deps.CentOS.**7**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L81)   | str | `containerd.io` |    
-| [netmaker_package_deps.CentOS.**8**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L82)   | str | `docker-buildx-plugin` |    
-| [netmaker_package_deps.CentOS.**9**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L83)   | str | `docker-compose-plugin` |    
-| [netmaker_package_deps.CentOS.**10**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L84)   | str | `grep` |    
-| [netmaker_package_deps.CentOS.**11**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L85)   | str | `gawk` |    
-| [netmaker_package_deps.**Amazon**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L86)   | list | `[]` |    
-| [netmaker_package_deps.Amazon.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L87)   | str | `git` |    
-| [netmaker_package_deps.Amazon.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L88)   | str | `wireguard-tools` |    
-| [netmaker_package_deps.Amazon.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L89)   | str | `bind-utils` |    
-| [netmaker_package_deps.Amazon.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L90)   | str | `jq` |    
-| [netmaker_package_deps.Amazon.**4**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L91)   | str | `docker` |    
-| [netmaker_package_deps.Amazon.**5**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L92)   | str | `grep` |    
-| [netmaker_package_deps.Amazon.**6**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L93)   | str | `gawk` |    
-| [netmaker_package_deps.**Fedora**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L94)   | list | `[]` |    
-| [netmaker_package_deps.Fedora.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L95)   | str | `wget` |    
-| [netmaker_package_deps.Fedora.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L96)   | str | `git` |    
-| [netmaker_package_deps.Fedora.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L97)   | str | `wireguard-tools` |    
-| [netmaker_package_deps.Fedora.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L98)   | str | `bind-utils` |    
-| [netmaker_package_deps.Fedora.**4**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L99)   | str | `jq` |    
-| [netmaker_package_deps.Fedora.**5**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L100)   | str | `docker-ce` |    
-| [netmaker_package_deps.Fedora.**6**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L101)   | str | `docker-ce-cli` |    
-| [netmaker_package_deps.Fedora.**7**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L102)   | str | `containerd.io` |    
-| [netmaker_package_deps.Fedora.**8**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L103)   | str | `docker-buildx-plugin` |    
-| [netmaker_package_deps.Fedora.**9**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L104)   | str | `docker-compose-plugin` |    
-| [netmaker_package_deps.Fedora.**10**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L105)   | str | `grep` |    
-| [netmaker_package_deps.Fedora.**11**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L106)   | str | `gawk` |    
-| [netmaker_package_deps.**RedHat**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L107)   | list | `[]` |    
-| [netmaker_package_deps.RedHat.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L108)   | str | `wget` |    
-| [netmaker_package_deps.RedHat.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L109)   | str | `git` |    
-| [netmaker_package_deps.RedHat.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L110)   | str | `wireguard-tools` |    
-| [netmaker_package_deps.RedHat.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L111)   | str | `jq` |    
-| [netmaker_package_deps.RedHat.**4**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L112)   | str | `bind-utils` |    
-| [netmaker_package_deps.RedHat.**5**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L113)   | str | `docker-ce` |    
-| [netmaker_package_deps.RedHat.**6**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L114)   | str | `docker-ce-cli` |    
-| [netmaker_package_deps.RedHat.**7**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L115)   | str | `containerd.io` |    
-| [netmaker_package_deps.RedHat.**8**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L116)   | str | `docker-buildx-plugin` |    
-| [netmaker_package_deps.RedHat.**9**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L117)   | str | `docker-compose-plugin` |    
-| [netmaker_package_deps.RedHat.**10**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L118)   | str | `grep` |    
-| [netmaker_package_deps.RedHat.**11**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L119)   | str | `gawk` |    
-| [netmaker_package_deps.**Archlinux**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L120)   | list | `[]` |    
-| [netmaker_package_deps.Archlinux.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L121)   | str | `git` |    
-| [netmaker_package_deps.Archlinux.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L122)   | str | `wireguard-tools` |    
-| [netmaker_package_deps.Archlinux.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L123)   | str | `dnsutils` |    
-| [netmaker_package_deps.Archlinux.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L124)   | str | `jq` |    
-| [netmaker_package_deps.Archlinux.**4**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L125)   | str | `docker.io` |    
-| [netmaker_package_deps.Archlinux.**5**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L126)   | str | `docker-compose` |    
-| [netmaker_package_deps.Archlinux.**6**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L127)   | str | `grep` |    
-| [netmaker_package_deps.Archlinux.**7**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L128)   | str | `gawk` |    
-| [netmaker_package_deps.**FreeBSD**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L129)   | list | `[]` |    
-| [netmaker_package_deps.FreeBSD.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L130)   | str | `git` |    
-| [netmaker_package_deps.FreeBSD.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L131)   | str | `wireguard` |    
-| [netmaker_package_deps.FreeBSD.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L132)   | str | `wget` |    
-| [netmaker_package_deps.FreeBSD.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L133)   | str | `jq` |    
-| [netmaker_package_deps.FreeBSD.**4**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L134)   | str | `docker.io` |    
-| [netmaker_package_deps.FreeBSD.**5**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L135)   | str | `docker-compose` |    
-| [netmaker_package_deps.FreeBSD.**6**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L136)   | str | `grep` |    
-| [netmaker_package_deps.FreeBSD.**7**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L137)   | str | `gawk` |    
-| [netmaker_package_deps.**Alpine**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L138)   | str | `git, wireguard, jq, docker.io, docker-compose, grep, gawk` |    
-| [netmaker_package_deps.**Debian**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L139)   | list | `[]` |    
-| [netmaker_package_deps.Debian.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L140)   | str | `git` |    
-| [netmaker_package_deps.Debian.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L141)   | str | `wireguard-tools` |    
-| [netmaker_package_deps.Debian.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L142)   | str | `dnsutils` |    
-| [netmaker_package_deps.Debian.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L143)   | str | `jq` |    
-| [netmaker_package_deps.Debian.**4**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L144)   | str | `docker-ce` |    
-| [netmaker_package_deps.Debian.**5**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L145)   | str | `docker-ce-cli` |    
-| [netmaker_package_deps.Debian.**6**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L146)   | str | `containerd.io` |    
-| [netmaker_package_deps.Debian.**7**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L147)   | str | `docker-buildx-plugin` |    
-| [netmaker_package_deps.Debian.**8**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L148)   | str | `docker-compose-plugin` |    
-| [netmaker_package_deps.Debian.**9**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L149)   | str | `grep` |    
-| [netmaker_package_deps.Debian.**10**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L150)   | str | `gawk` |    
-| [netmaker_package_deps.**Ubuntu**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L151)   | list | `[]` |    
-| [netmaker_package_deps.Ubuntu.**0**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L152)   | str | `git` |    
-| [netmaker_package_deps.Ubuntu.**1**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L153)   | str | `wireguard-tools` |    
-| [netmaker_package_deps.Ubuntu.**2**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L154)   | str | `dnsutils` |    
-| [netmaker_package_deps.Ubuntu.**3**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L155)   | str | `jq` |    
-| [netmaker_package_deps.Ubuntu.**4**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L156)   | str | `docker-ce` |    
-| [netmaker_package_deps.Ubuntu.**5**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L157)   | str | `docker-ce-cli` |    
-| [netmaker_package_deps.Ubuntu.**6**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L158)   | str | `containerd.io` |    
-| [netmaker_package_deps.Ubuntu.**7**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L159)   | str | `docker-buildx-plugin` |    
-| [netmaker_package_deps.Ubuntu.**8**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L160)   | str | `docker-compose-plugin` |    
-| [netmaker_package_deps.Ubuntu.**9**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L161)   | str | `grep` |    
-| [netmaker_package_deps.Ubuntu.**10**](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L162)   | str | `gawk` |    
+| [netmaker_downloads](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L8)   | str | `https://github.com/gravitl/netmaker/releases/download` |    
+| [netmaker_nmctl_path](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L9)   | str | `/usr/bin/nmctl` |    
+| [netmaker_nc_downloads](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L10)   | str | `https://github.com/gravitl/netclient/releases/download` |    
+| [netmaker_nc_path](https://gitlab.com/jeffpullen/netmaker/-/blob/main/roles/netmaker/vars/main.yml#L11)   | str | `{{ netmaker_dir['path'] }}/netclient` |    
 
 
 ### Tasks
 
-
-#### File: tasks/apt.yml
-
-| Name | Module | Has Conditions |
-| ---- | ------ | -------------- |
-| Netmaker ¦ Apt ¦ Install extra packages (apt) | ansible.builtin.apt | True |
-| Netmaker ¦ Apt ¦ Install ansible extra packages (apt) | ansible.builtin.apt | True |
-| Netmaker ¦ Apt ¦ Install base packages | ansible.builtin.apt | False |
-| Netmaker ¦ Apt ¦ Ensure keyring directory exists | ansible.builtin.file | False |
-| Netmaker ¦ Apt ¦ Add Docker keyring | ansible.builtin.get_url | False |
-| Netmaker ¦ Apt ¦ Add Docker repository | ansible.builtin.apt_repository | False |
-| Netmaker ¦ Apt ¦ Install netmaker dependencies (apt) | ansible.builtin.apt | False |
 
 #### File: tasks/configure_netclient.yml
 
@@ -328,10 +151,10 @@ Description: Not available.
 | Netmaker ¦ configure_netclient ¦ Debug netclient node id | ansible.builtin.set_fact | False |
 | Netmaker ¦ configure_netclient ¦ Read host ID | ansible.builtin.command | False |
 | Netmaker ¦ configure_netclient ¦ Debug netclient host id | ansible.builtin.set_fact | False |
-| Netmaker ¦ configure_netclient ¦ Check if host is default | ansible.builtin.command | False |
-| Netmaker ¦ configure_netclient ¦ Set as default host | ansible.builtin.command | True |
+| Netmaker ¦ configure_netclient ¦ Check if host is default. | ansible.builtin.command | False |
+| Netmaker ¦ configure_netclient ¦ Set as default host. | ansible.builtin.command | True |
 | Netmaker ¦ configure_netclient ¦ Pause for 5 seconds to build app cache | ansible.builtin.pause | True |
-| Netmaker ¦ configure_netclient ¦ Create remote access gateway | ansible.builtin.command | False |
+| Netmaker ¦ configure_netclient ¦ Create remote access gateway. | ansible.builtin.command | False |
 | Netmaker ¦ configure_netclient ¦ Configure failover (pro only) | ansible.builtin.uri | True |
 
 #### File: tasks/dl_netmaker_configs.yml
@@ -342,16 +165,6 @@ Description: Not available.
 | Netmaker ¦ dl_netmaker_configs ¦ Download configs {{ __netmaker_dl_config['name'] ¦ default('') }} | ansible.builtin.get_url | True |
 | Netmaker ¦ dl_netmaker_configs ¦ Download pro only configs {{ __netmaker_dl_config['name'] ¦ default('') }} | ansible.builtin.get_url | True |
 | Netmaker ¦ dl_netmaker_configs ¦ Link .env to user config | ansible.builtin.file | False |
-
-#### File: tasks/dnf.yml
-
-| Name | Module | Has Conditions |
-| ---- | ------ | -------------- |
-| Netmaker ¦ Dnf ¦ Install extra packages (dnf) | ansible.builtin.dnf | True |
-| Netmaker ¦ Dnf ¦ Install extra ansible packages (dnf) | ansible.builtin.dnf | True |
-| Netmaker ¦ Dnf ¦ Install docker repository (dnf) | ansible.builtin.yum_repository | False |
-| Netmaker ¦ Dnf ¦ Fix releasever variable in repo for Amazonlinux | ansible.builtin.replace | True |
-| Netmaker ¦ Dnf ¦ Install system dependencies (dnf) | ansible.builtin.dnf | True |
 
 #### File: tasks/docker.yml
 
@@ -401,6 +214,7 @@ Description: Not available.
 | Netmaker ¦ load_envs ¦ Apply defaults to system config | ansible.builtin.set_fact | True |
 | Netmaker ¦ load_envs ¦ Save env variables | ansible.builtin.include_tasks | False |
 | Netmaker ¦ load_envs ¦ Save env variables (professional version only) | ansible.builtin.include_tasks | True |
+| Netmaker ¦ load_envs ¦ Save env variables when postgresql enabled | ansible.builtin.include_tasks | True |
 | Netmaker ¦ load_envs ¦ Update netmaker.env file | ansible.builtin.template | False |
 | Netmaker ¦ load_envs ¦ Update Caddyfile file | ansible.builtin.template | False |
 | Netmaker ¦ load_envs ¦ Update docker-compose.yml file | ansible.builtin.template | False |
@@ -410,17 +224,8 @@ Description: Not available.
 
 | Name | Module | Has Conditions |
 | ---- | ------ | -------------- |
-| Netmaker ¦ Main ¦ Debug ansible_facts | ansible.builtin.debug | False |
-| Netmaker ¦ Main ¦ Verify host requirements | block | True |
-| Netmaker ¦ Main ¦ Verify that host is running supported operating system | ansible.builtin.assert | False |
-| Netmaker ¦ Main ¦ Verify that host is running support architecture | ansible.builtin.assert | False |
-| Netmaker ¦ Main ¦ Set architecture specific variables | ansible.builtin.set_fact | False |
-| Netmaker ¦ Main ¦ Debug system variables | ansible.builtin.debug | False |
-| Netmaker ¦ Main ¦ Install system packages | block | True |
-| Netmaker ¦ Main ¦ Set architecture specific packages | ansible.builtin.set_fact | False |
-| Netmaker ¦ Main ¦ Install system packages for Red Hat based systems | ansible.builtin.include_tasks | True |
-| Netmaker ¦ Main ¦ Install system packages for Debian based systems | ansible.builtin.include_tasks | True |
-| Netmaker ¦ Main ¦ Install system packages for other systems | ansible.builtin.include_tasks | True |
+| Netmaker ¦ Main ¦ Set architecture specific variable | ansible.builtin.set_fact | False |
+| Netmaker ¦ Main ¦ Install custom CA bundle | ansible.builtin.get_url | True |
 | Netmaker ¦ Main ¦ Install yq binary | ansible.builtin.include_tasks | True |
 | Netmaker ¦ Main ¦ Set facts for install | ansible.builtin.include_tasks | False |
 | Netmaker ¦ Main ¦ Install netmaker configurations | ansible.builtin.include_tasks | False |
@@ -474,20 +279,6 @@ Description: Not available.
 | Netmaker ¦ setup_nmctl ¦ Test authorization debug | ansible.builtin.set_fact | False |
 | Netmaker ¦ setup_mesh ¦ Create netmaker network 1 | ansible.builtin.debug | False |
 
-#### File: tasks/system_deps.yml
-
-| Name | Module | Has Conditions |
-| ---- | ------ | -------------- |
-| Netmaker ¦ system_deps ¦ pkgng | block | True |
-| Netmaker ¦ system_deps ¦ Install extra packages (pkgng) | community.general.pkgng | True |
-| Netmaker ¦ system_deps ¦ Install system dependencies (pkgng) | community.general.pkgng | False |
-| Netmaker ¦ system_deps ¦ pacman | block | True |
-| Netmaker ¦ system_deps ¦ Install system dependencies (pacman) | community.general.pacman | True |
-| Netmaker ¦ system_deps ¦ Install system dependencies (pacman) | community.general.pacman | False |
-| Netmaker ¦ system_deps ¦ apk | block | True |
-| Netmaker ¦ system_deps ¦ Install system dependencies (apk) | community.general.apk | True |
-| Netmaker ¦ system_deps ¦ Install system dependencies (apk) | community.general.apk | False |
-
 #### File: tasks/yq.yml
 
 | Name | Module | Has Conditions |
@@ -518,11 +309,11 @@ classDef rescue stroke:#665352,stroke-width:2px;
   Netmaker___configure_netclient___Read_node_ID0-->|Task| Netmaker___configure_netclient___Debug_netclient_node_id1[netmaker   configure netclient   debug netclient<br>node id]:::task
   Netmaker___configure_netclient___Debug_netclient_node_id1-->|Task| Netmaker___configure_netclient___Read_host_ID2[netmaker   configure netclient   read host id]:::task
   Netmaker___configure_netclient___Read_host_ID2-->|Task| Netmaker___configure_netclient___Debug_netclient_host_id3[netmaker   configure netclient   debug netclient<br>host id]:::task
-  Netmaker___configure_netclient___Debug_netclient_host_id3-->|Task| Netmaker___configure_netclient___Check_if_host_is_default4[netmaker   configure netclient   check if host is<br>default]:::task
-  Netmaker___configure_netclient___Check_if_host_is_default4-->|Task| Netmaker___configure_netclient___Set_as_default_host5[netmaker   configure netclient   set as default<br>host<br>When: **not     netmaker netclient host default check <br>stdout     default false    bool**]:::task
-  Netmaker___configure_netclient___Set_as_default_host5-->|Task| Netmaker___configure_netclient___Pause_for_5_seconds_to_build_app_cache6[netmaker   configure netclient   pause for 5<br>seconds to build app cache<br>When: **not     netmaker netclient host default check  <br>default false    bool**]:::task
-  Netmaker___configure_netclient___Pause_for_5_seconds_to_build_app_cache6-->|Task| Netmaker___configure_netclient___Create_remote_access_gateway7[netmaker   configure netclient   create remote<br>access gateway]:::task
-  Netmaker___configure_netclient___Create_remote_access_gateway7-->|Task| Netmaker___configure_netclient___Configure_failover__pro_only_8[netmaker   configure netclient   configure<br>failover  pro only <br>When: **netmaker install type     pro**]:::task
+  Netmaker___configure_netclient___Debug_netclient_host_id3-->|Task| Netmaker___configure_netclient___Check_if_host_is_default_4[netmaker   configure netclient   check if host is<br>default ]:::task
+  Netmaker___configure_netclient___Check_if_host_is_default_4-->|Task| Netmaker___configure_netclient___Set_as_default_host_5[netmaker   configure netclient   set as default<br>host <br>When: **not     netmaker netclient host default check <br>stdout     default false    bool**]:::task
+  Netmaker___configure_netclient___Set_as_default_host_5-->|Task| Netmaker___configure_netclient___Pause_for_5_seconds_to_build_app_cache6[netmaker   configure netclient   pause for 5<br>seconds to build app cache<br>When: **not     netmaker netclient host default check  <br>default false    bool**]:::task
+  Netmaker___configure_netclient___Pause_for_5_seconds_to_build_app_cache6-->|Task| Netmaker___configure_netclient___Create_remote_access_gateway_7[netmaker   configure netclient   create remote<br>access gateway ]:::task
+  Netmaker___configure_netclient___Create_remote_access_gateway_7-->|Task| Netmaker___configure_netclient___Configure_failover__pro_only_8[netmaker   configure netclient   configure<br>failover  pro only <br>When: **netmaker install type     pro**]:::task
   Netmaker___configure_netclient___Configure_failover__pro_only_8-->End
 ```
 
@@ -590,11 +381,12 @@ classDef rescue stroke:#665352,stroke-width:2px;
   Netmaker___load_envs___Print_default_env_variables2-->|Task| Netmaker___load_envs___Apply_defaults_to_system_config3[netmaker   load envs   apply defaults to system<br>config<br>When: **netmaker env vars is not defined**]:::task
   Netmaker___load_envs___Apply_defaults_to_system_config3-->|Include task| Netmaker___load_envs___Save_env_variables_save_config_yml_4[netmaker   load envs   save env variables<br>include_task: save config yml]:::includeTasks
   Netmaker___load_envs___Save_env_variables_save_config_yml_4-->|Include task| Netmaker___load_envs___Save_env_variables__professional_version_only__save_config_yml_5[netmaker   load envs   save env variables <br>professional version only <br>When: **netmaker install type     pro**<br>include_task: save config yml]:::includeTasks
-  Netmaker___load_envs___Save_env_variables__professional_version_only__save_config_yml_5-->|Task| Netmaker___load_envs___Update_netmaker_env_file6[netmaker   load envs   update netmaker env file]:::task
-  Netmaker___load_envs___Update_netmaker_env_file6-->|Task| Netmaker___load_envs___Update_Caddyfile_file7[netmaker   load envs   update caddyfile file]:::task
-  Netmaker___load_envs___Update_Caddyfile_file7-->|Task| Netmaker___load_envs___Update_docker_compose_yml_file8[netmaker   load envs   update docker compose yml<br>file]:::task
-  Netmaker___load_envs___Update_docker_compose_yml_file8-->|Task| Netmaker___load_envs___Update_docker_compose_override_yml_file9[netmaker   load envs   update docker compose<br>override yml file]:::task
-  Netmaker___load_envs___Update_docker_compose_override_yml_file9-->End
+  Netmaker___load_envs___Save_env_variables__professional_version_only__save_config_yml_5-->|Include task| Netmaker___load_envs___Save_env_variables_when_postgresql_enabled_save_config_yml_6[netmaker   load envs   save env variables when<br>postgresql enabled<br>When: **netmaker database     postgres**<br>include_task: save config yml]:::includeTasks
+  Netmaker___load_envs___Save_env_variables_when_postgresql_enabled_save_config_yml_6-->|Task| Netmaker___load_envs___Update_netmaker_env_file7[netmaker   load envs   update netmaker env file]:::task
+  Netmaker___load_envs___Update_netmaker_env_file7-->|Task| Netmaker___load_envs___Update_Caddyfile_file8[netmaker   load envs   update caddyfile file]:::task
+  Netmaker___load_envs___Update_Caddyfile_file8-->|Task| Netmaker___load_envs___Update_docker_compose_yml_file9[netmaker   load envs   update docker compose yml<br>file]:::task
+  Netmaker___load_envs___Update_docker_compose_yml_file9-->|Task| Netmaker___load_envs___Update_docker_compose_override_yml_file10[netmaker   load envs   update docker compose<br>override yml file]:::task
+  Netmaker___load_envs___Update_docker_compose_override_yml_file10-->End
 ```
 
 
@@ -704,31 +496,6 @@ classDef rescue stroke:#665352,stroke-width:2px;
 ```
 
 
-### Graph for apt.yml
-
-```mermaid
-flowchart TD
-Start
-classDef block stroke:#3498db,stroke-width:2px;
-classDef task stroke:#4b76bb,stroke-width:2px;
-classDef includeTasks stroke:#16a085,stroke-width:2px;
-classDef importTasks stroke:#34495e,stroke-width:2px;
-classDef includeRole stroke:#2980b9,stroke-width:2px;
-classDef importRole stroke:#699ba7,stroke-width:2px;
-classDef includeVars stroke:#8e44ad,stroke-width:2px;
-classDef rescue stroke:#665352,stroke-width:2px;
-
-  Start-->|Task| Netmaker___Apt___Install_extra_packages__apt_0[netmaker   apt   install extra packages  apt <br>When: **netmaker extra packages is defined and netmaker<br>extra packages   length   0**]:::task
-  Netmaker___Apt___Install_extra_packages__apt_0-->|Task| Netmaker___Apt___Install_ansible_extra_packages__apt_1[netmaker   apt   install ansible extra packages <br>apt <br>When: **netmaker os release in netmaker ansible extra<br>packages**]:::task
-  Netmaker___Apt___Install_ansible_extra_packages__apt_1-->|Task| Netmaker___Apt___Install_base_packages2[netmaker   apt   install base packages]:::task
-  Netmaker___Apt___Install_base_packages2-->|Task| Netmaker___Apt___Ensure_keyring_directory_exists3[netmaker   apt   ensure keyring directory exists]:::task
-  Netmaker___Apt___Ensure_keyring_directory_exists3-->|Task| Netmaker___Apt___Add_Docker_keyring4[netmaker   apt   add docker keyring]:::task
-  Netmaker___Apt___Add_Docker_keyring4-->|Task| Netmaker___Apt___Add_Docker_repository5[netmaker   apt   add docker repository]:::task
-  Netmaker___Apt___Add_Docker_repository5-->|Task| Netmaker___Apt___Install_netmaker_dependencies__apt_6[netmaker   apt   install netmaker dependencies <br>apt ]:::task
-  Netmaker___Apt___Install_netmaker_dependencies__apt_6-->End
-```
-
-
 ### Graph for setup_nmctl.yml
 
 ```mermaid
@@ -796,36 +563,6 @@ classDef rescue stroke:#665352,stroke-width:2px;
 ```
 
 
-### Graph for system_deps.yml
-
-```mermaid
-flowchart TD
-Start
-classDef block stroke:#3498db,stroke-width:2px;
-classDef task stroke:#4b76bb,stroke-width:2px;
-classDef includeTasks stroke:#16a085,stroke-width:2px;
-classDef importTasks stroke:#34495e,stroke-width:2px;
-classDef includeRole stroke:#2980b9,stroke-width:2px;
-classDef importRole stroke:#699ba7,stroke-width:2px;
-classDef includeVars stroke:#8e44ad,stroke-width:2px;
-classDef rescue stroke:#665352,stroke-width:2px;
-
-  Start-->|Block Start| Netmaker___system_deps___pkgng0_block_start_0[[netmaker   system deps   pkgng<br>When: **netmaker os dist in netmaker package manager <br>pkgng**]]:::block
-  Netmaker___system_deps___pkgng0_block_start_0-->|Task| Netmaker___system_deps___Install_extra_packages__pkgng_0[netmaker   system deps   install extra packages <br>pkgng <br>When: **netmaker extra packages is defined and netmaker<br>extra packages   length   0**]:::task
-  Netmaker___system_deps___Install_extra_packages__pkgng_0-->|Task| Netmaker___system_deps___Install_system_dependencies__pkgng_1[netmaker   system deps   install system<br>dependencies  pkgng ]:::task
-  Netmaker___system_deps___Install_system_dependencies__pkgng_1-.->|End of Block| Netmaker___system_deps___pkgng0_block_start_0
-  Netmaker___system_deps___Install_system_dependencies__pkgng_1-->|Block Start| Netmaker___system_deps___pacman1_block_start_0[[netmaker   system deps   pacman<br>When: **netmaker os dist in netmaker package manager <br>pacman**]]:::block
-  Netmaker___system_deps___pacman1_block_start_0-->|Task| Netmaker___system_deps___Install_system_dependencies__pacman_0[netmaker   system deps   install system<br>dependencies  pacman <br>When: **netmaker extra packages is defined and netmaker<br>extra packages   length   0**]:::task
-  Netmaker___system_deps___Install_system_dependencies__pacman_0-->|Task| Netmaker___system_deps___Install_system_dependencies__pacman_1[netmaker   system deps   install system<br>dependencies  pacman ]:::task
-  Netmaker___system_deps___Install_system_dependencies__pacman_1-.->|End of Block| Netmaker___system_deps___pacman1_block_start_0
-  Netmaker___system_deps___Install_system_dependencies__pacman_1-->|Block Start| Netmaker___system_deps___apk2_block_start_0[[netmaker   system deps   apk<br>When: **netmaker os dist in netmaker package manager <br>apk**]]:::block
-  Netmaker___system_deps___apk2_block_start_0-->|Task| Netmaker___system_deps___Install_system_dependencies__apk_0[netmaker   system deps   install system<br>dependencies  apk <br>When: **netmaker extra packages is defined and netmaker<br>extra packages   length   0**]:::task
-  Netmaker___system_deps___Install_system_dependencies__apk_0-->|Task| Netmaker___system_deps___Install_system_dependencies__apk_1[netmaker   system deps   install system<br>dependencies  apk ]:::task
-  Netmaker___system_deps___Install_system_dependencies__apk_1-.->|End of Block| Netmaker___system_deps___apk2_block_start_0
-  Netmaker___system_deps___Install_system_dependencies__apk_1-->End
-```
-
-
 ### Graph for main.yml
 
 ```mermaid
@@ -840,52 +577,18 @@ classDef importRole stroke:#699ba7,stroke-width:2px;
 classDef includeVars stroke:#8e44ad,stroke-width:2px;
 classDef rescue stroke:#665352,stroke-width:2px;
 
-  Start-->|Task| Netmaker___Main___Debug_ansible_facts0[netmaker   main   debug ansible facts]:::task
-  Netmaker___Main___Debug_ansible_facts0-->|Block Start| Netmaker___Main___Verify_host_requirements1_block_start_0[[netmaker   main   verify host requirements<br>When: **netmaker verify host requirements**]]:::block
-  Netmaker___Main___Verify_host_requirements1_block_start_0-->|Task| Netmaker___Main___Verify_that_host_is_running_supported_operating_system0[netmaker   main   verify that host is running<br>supported operating system]:::task
-  Netmaker___Main___Verify_that_host_is_running_supported_operating_system0-->|Task| Netmaker___Main___Verify_that_host_is_running_support_architecture1[netmaker   main   verify that host is running<br>support architecture]:::task
-  Netmaker___Main___Verify_that_host_is_running_support_architecture1-.->|End of Block| Netmaker___Main___Verify_host_requirements1_block_start_0
-  Netmaker___Main___Verify_that_host_is_running_support_architecture1-->|Task| Netmaker___Main___Set_architecture_specific_variables2[netmaker   main   set architecture specific<br>variables]:::task
-  Netmaker___Main___Set_architecture_specific_variables2-->|Task| Netmaker___Main___Debug_system_variables3[netmaker   main   debug system variables]:::task
-  Netmaker___Main___Debug_system_variables3-->|Block Start| Netmaker___Main___Install_system_packages4_block_start_0[[netmaker   main   install system packages<br>When: **netmaker install system packages**]]:::block
-  Netmaker___Main___Install_system_packages4_block_start_0-->|Task| Netmaker___Main___Set_architecture_specific_packages0[netmaker   main   set architecture specific<br>packages]:::task
-  Netmaker___Main___Set_architecture_specific_packages0-->|Include task| Netmaker___Main___Install_system_packages_for_Red_Hat_based_systems_dnf_yml_1[netmaker   main   install system packages for red<br>hat based systems<br>When: **netmaker os family     redhat**<br>include_task: dnf yml]:::includeTasks
-  Netmaker___Main___Install_system_packages_for_Red_Hat_based_systems_dnf_yml_1-->|Include task| Netmaker___Main___Install_system_packages_for_Debian_based_systems_apt_yml_2[netmaker   main   install system packages for<br>debian based systems<br>When: **netmaker os family     debian**<br>include_task: apt yml]:::includeTasks
-  Netmaker___Main___Install_system_packages_for_Debian_based_systems_apt_yml_2-->|Include task| Netmaker___Main___Install_system_packages_for_other_systems_system_deps_yml_3[netmaker   main   install system packages for<br>other systems<br>When: **netmaker os family     debian  and   netmaker os<br>family     redhat**<br>include_task: system deps yml]:::includeTasks
-  Netmaker___Main___Install_system_packages_for_other_systems_system_deps_yml_3-.->|End of Block| Netmaker___Main___Install_system_packages4_block_start_0
-  Netmaker___Main___Install_system_packages_for_other_systems_system_deps_yml_3-->|Include task| Netmaker___Main___Install_yq_binary_yq_yml_5[netmaker   main   install yq binary<br>When: **netmaker install yq binary**<br>include_task: yq yml]:::includeTasks
-  Netmaker___Main___Install_yq_binary_yq_yml_5-->|Include task| Netmaker___Main___Set_facts_for_install_facts_yml_6[netmaker   main   set facts for install<br>include_task: facts yml]:::includeTasks
-  Netmaker___Main___Set_facts_for_install_facts_yml_6-->|Include task| Netmaker___Main___Install_netmaker_configurations_dl_netmaker_configs_yml_7[netmaker   main   install netmaker configurations<br>include_task: dl netmaker configs yml]:::includeTasks
-  Netmaker___Main___Install_netmaker_configurations_dl_netmaker_configs_yml_7-->|Include task| Netmaker___Main___Update_env_variable_content_load_envs_yml_8[netmaker   main   update env variable content<br>include_task: load envs yml]:::includeTasks
-  Netmaker___Main___Update_env_variable_content_load_envs_yml_8-->|Include task| Netmaker___Main___Start_Netmaker_docker_compose_docker_yml_9[netmaker   main   start netmaker docker compose<br>include_task: docker yml]:::includeTasks
-  Netmaker___Main___Start_Netmaker_docker_compose_docker_yml_9-->|Include task| Netmaker___Main___Install_Netmaker_Client_setup_nmctl_yml_10[netmaker   main   install netmaker client<br>When: **netmaker install netmaker**<br>include_task: setup nmctl yml]:::includeTasks
-  Netmaker___Main___Install_Netmaker_Client_setup_nmctl_yml_10-->|Include task| Netmaker___Main___Setup_mesh_setup_mesh_yml_11[netmaker   main   setup mesh<br>When: **netmaker install netmaker**<br>include_task: setup mesh yml]:::includeTasks
-  Netmaker___Main___Setup_mesh_setup_mesh_yml_11-->|Include task| Netmaker___Main___Install_Netclient_setup_netclient_yml_12[netmaker   main   install netclient<br>When: **netmaker install netclient**<br>include_task: setup netclient yml]:::includeTasks
-  Netmaker___Main___Install_Netclient_setup_netclient_yml_12-->|Include task| Netmaker___Main___Configure_Netclient_configure_netclient_yml_13[netmaker   main   configure netclient<br>When: **netmaker install netclient**<br>include_task: configure netclient yml]:::includeTasks
-  Netmaker___Main___Configure_Netclient_configure_netclient_yml_13-->End
-```
-
-
-### Graph for dnf.yml
-
-```mermaid
-flowchart TD
-Start
-classDef block stroke:#3498db,stroke-width:2px;
-classDef task stroke:#4b76bb,stroke-width:2px;
-classDef includeTasks stroke:#16a085,stroke-width:2px;
-classDef importTasks stroke:#34495e,stroke-width:2px;
-classDef includeRole stroke:#2980b9,stroke-width:2px;
-classDef importRole stroke:#699ba7,stroke-width:2px;
-classDef includeVars stroke:#8e44ad,stroke-width:2px;
-classDef rescue stroke:#665352,stroke-width:2px;
-
-  Start-->|Task| Netmaker___Dnf___Install_extra_packages__dnf_0[netmaker   dnf   install extra packages  dnf <br>When: **netmaker extra packages is defined and netmaker<br>extra packages   length   0**]:::task
-  Netmaker___Dnf___Install_extra_packages__dnf_0-->|Task| Netmaker___Dnf___Install_extra_ansible_packages__dnf_1[netmaker   dnf   install extra ansible packages <br>dnf <br>When: **netmaker os dist in netmaker ansible extra<br>packages**]:::task
-  Netmaker___Dnf___Install_extra_ansible_packages__dnf_1-->|Task| Netmaker___Dnf___Install_docker_repository__dnf_2[netmaker   dnf   install docker repository  dnf ]:::task
-  Netmaker___Dnf___Install_docker_repository__dnf_2-->|Task| Netmaker___Dnf___Fix_releasever_variable_in_repo_for_Amazonlinux3[netmaker   dnf   fix releasever variable in repo<br>for amazonlinux<br>When: **netmaker os dist     amazon**]:::task
-  Netmaker___Dnf___Fix_releasever_variable_in_repo_for_Amazonlinux3-->|Task| Netmaker___Dnf___Install_system_dependencies__dnf_4[netmaker   dnf   install system dependencies  dnf <br>When: **netmaker os dist in netmaker package manager <br>dnf**]:::task
-  Netmaker___Dnf___Install_system_dependencies__dnf_4-->End
+  Start-->|Task| Netmaker___Main___Set_architecture_specific_variable0[netmaker   main   set architecture specific<br>variable]:::task
+  Netmaker___Main___Set_architecture_specific_variable0-->|Task| Netmaker___Main___Install_custom_CA_bundle1[netmaker   main   install custom ca bundle<br>When: **netmaker ca bundle url is defined and netmaker ca<br>bundle url   length   0**]:::task
+  Netmaker___Main___Install_custom_CA_bundle1-->|Include task| Netmaker___Main___Install_yq_binary_yq_yml_2[netmaker   main   install yq binary<br>When: **netmaker install yq binary**<br>include_task: yq yml]:::includeTasks
+  Netmaker___Main___Install_yq_binary_yq_yml_2-->|Include task| Netmaker___Main___Set_facts_for_install_facts_yml_3[netmaker   main   set facts for install<br>include_task: facts yml]:::includeTasks
+  Netmaker___Main___Set_facts_for_install_facts_yml_3-->|Include task| Netmaker___Main___Install_netmaker_configurations_dl_netmaker_configs_yml_4[netmaker   main   install netmaker configurations<br>include_task: dl netmaker configs yml]:::includeTasks
+  Netmaker___Main___Install_netmaker_configurations_dl_netmaker_configs_yml_4-->|Include task| Netmaker___Main___Update_env_variable_content_load_envs_yml_5[netmaker   main   update env variable content<br>include_task: load envs yml]:::includeTasks
+  Netmaker___Main___Update_env_variable_content_load_envs_yml_5-->|Include task| Netmaker___Main___Start_Netmaker_docker_compose_docker_yml_6[netmaker   main   start netmaker docker compose<br>include_task: docker yml]:::includeTasks
+  Netmaker___Main___Start_Netmaker_docker_compose_docker_yml_6-->|Include task| Netmaker___Main___Install_Netmaker_Client_setup_nmctl_yml_7[netmaker   main   install netmaker client<br>When: **netmaker install netmaker**<br>include_task: setup nmctl yml]:::includeTasks
+  Netmaker___Main___Install_Netmaker_Client_setup_nmctl_yml_7-->|Include task| Netmaker___Main___Setup_mesh_setup_mesh_yml_8[netmaker   main   setup mesh<br>When: **netmaker install netmaker**<br>include_task: setup mesh yml]:::includeTasks
+  Netmaker___Main___Setup_mesh_setup_mesh_yml_8-->|Include task| Netmaker___Main___Install_Netclient_setup_netclient_yml_9[netmaker   main   install netclient<br>When: **netmaker install netclient**<br>include_task: setup netclient yml]:::includeTasks
+  Netmaker___Main___Install_Netclient_setup_netclient_yml_9-->|Include task| Netmaker___Main___Configure_Netclient_configure_netclient_yml_10[netmaker   main   configure netclient<br>When: **netmaker install netclient**<br>include_task: configure netclient yml]:::includeTasks
+  Netmaker___Main___Configure_Netclient_configure_netclient_yml_10-->End
 ```
 
 

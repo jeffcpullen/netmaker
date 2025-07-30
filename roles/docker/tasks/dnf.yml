@@ -1,0 +1,41 @@
+---
+
+- name: Docker | Dnf | Install extra packages (dnf)
+  when:
+    - docker_extra_packages is defined
+    - docker_extra_packages | length > 0
+  ansible.builtin.dnf:
+    name: "{{ docker_extra_packages }}"
+    state: "{{ docker_package_state }}"
+
+- name: Docker | Dnf | Install extra ansible packages (dnf)
+  when: __docker_os_dist in docker_ansible_extra_packages
+  ansible.builtin.dnf:
+    name: "{{ docker_ansible_extra_packages[__docker_os_dist] }}"
+    state: "{{ docker_package_state }}"
+
+- name: Docker | Dnf | Install docker repository (dnf)
+  vars:
+    __docker_dnf_os: "{{ docker_docker_os_map[__docker_os_dist] }}"
+  ansible.builtin.yum_repository:
+    name: docker-ce
+    description: 'Docker community edition repository'
+    state: present
+    enabled: true
+    baseurl: "https://download.docker.com/linux/{{ __docker_dnf_os }}/$releasever/$basearch/stable"
+    gpgcheck: false
+
+- name: Docker | Dnf | Fix releasever variable in repo for Amazonlinux
+  when: __docker_os_dist == 'Amazon'
+  ansible.builtin.replace:
+    path: '/etc/yum.repos.d/docker-ce.repo'
+    regexp: '$releasever'
+    replace: '9'
+
+- name: Docker | Dnf | Install system dependencies (dnf)
+  when: __docker_os_dist in docker_package_manager['dnf']
+  ansible.builtin.dnf:
+    name: "{{ __docker_system_packages }}"
+    state: "{{ docker_package_state }}"
+
+...

@@ -1,0 +1,7 @@
+---
+
+netclient_package_supported_families:
+  - 'Debian'
+  - 'RedHat'
+
+...

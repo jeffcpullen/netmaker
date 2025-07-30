@@ -1,0 +1,18 @@
+---
+
+docker_verify_host_requirements: true
+docker_install_system_packages: true
+
+# List of package names that should be installed first
+# these will be installed to all hosts targetted
+docker_extra_packages: []
+
+# Set to latest if you want existing dependencies updated
+docker_package_state: present
+
+# When set to false the docker system service is not managed
+docker_start_and_enable: true
+docker_systemd_state: started
+docker_systemd_enabled: true
+
+...

@@ -1,0 +1,56 @@
+---
+# argument spec file for jeffpullen.netmaker.docker
+
+argument_specs:
+  main:
+    short_description: "Configures a system to host Docker containers"
+    options:
+      docker_verify_host_requirements:
+        type: bool
+        description: "This ensures that the system matches the supported OS before attempting
+          any configuration."
+        default: true
+        required: false
+      docker_install_system_packages:
+        type: bool
+        description: "This enables/disables the installation of system packages needed to
+          install Docker, configuration of the Docker repository, and installation of
+          Docker itself. When set to false, the role only manages the service state of the
+          Docker daemon."
+        default: true
+        required: false
+      docker_extra_packages:
+        type: list
+        description: "List of package names that should be installed first. This list is
+          applied to all targetted hosts regardless of OS distribution."
+        default: []
+        required: false
+      docker_package_state:
+        type: str
+        description: "Global setting for package installations. Setting to latest will
+          update present package versions."
+        required: false
+        default: 'present'
+        choices:
+          - 'present'
+          - 'latest'
+      docker_start_and_enable:
+        type: bool
+        description: "When set to false the docker system service is not managed."
+        required: false
+        default: true
+      docker_systemd_state:
+        type: str
+        description: "The state of the docker systemd service to enforce."
+        required: false
+        default: 'started'
+        choices:
+          - 'started'
+          - 'stopped'
+      docker_systemd_enabled:
+        type: bool
+        description: "Whether the Docker unit should start on boot."
+        required: false
+        default: true
+
+...

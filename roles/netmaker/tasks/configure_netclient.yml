@@ -1,6 +1,6 @@
 ---
 
-- name: Netmaker | configure_netclient | Read node ID
+- name: Netmaker | configure_netclient | Read node ID  # noqa: no-changed-when
   ansible.builtin.command:
     cmd: jq -r .netmaker.id /etc/netclient/nodes.json
   register: __netmaker_netclient_node_id
@@ -12,7 +12,7 @@
   ansible.builtin.set_fact:
     __netmaker_netclient_node_id: "{{ __netmaker_netclient_node_id['stdout'] }}"
 
-- name: Netmaker | configure_netclient | Read host ID
+- name: Netmaker | configure_netclient | Read host ID  # noqa: no-changed-when
   ansible.builtin.command:
     cmd: jq -r .id /etc/netclient/netclient.json
   register: __netmaker_netclient_host_id
@@ -24,7 +24,7 @@
   ansible.builtin.set_fact:
     __netmaker_netclient_host_id: "{{ __netmaker_netclient_host_id['stdout'] }}"
 
-- name: Netmaker | configure_netclient | Check if host is default
+- name: Netmaker | configure_netclient | Check if host is default. # noqa: no-changed-when
   ansible.builtin.command:
     cmd: "jq -r '. | select(.id==\"{{ __netmaker_netclient_host_id }}\") | .isdefault' /etc/netclient/netclient.json"
   register: __netmaker_netclient_host_default_check
@@ -32,17 +32,17 @@
     - __netmaker_netclient_host_default_check['rc'] != 0
     - __netmaker_netclient_host_default_check['rc'] != 5
 
-- name: Netmaker | configure_netclient | Set as default host
+- name: Netmaker | configure_netclient | Set as default host. # noqa: no-changed-when
   when: not ( __netmaker_netclient_host_default_check['stdout'] | default(false) | bool )
   ansible.builtin.command:
     cmd: "{{ netmaker_nmctl_path }} host update {{ __netmaker_netclient_host_id }} --default"
 
-- name:  Netmaker | configure_netclient | Pause for 5 seconds to build app cache
+- name: Netmaker | configure_netclient | Pause for 5 seconds to build app cache
   when: not ( __netmaker_netclient_host_default_check | default(false) | bool )
   ansible.builtin.pause:
     seconds: 5
 
-- name: Netmaker | configure_netclient | Create remote access gateway
+- name: Netmaker | configure_netclient | Create remote access gateway. # noqa: no-changed-when
   ansible.builtin.command:
     cmd: "nmctl node create_remote_access_gateway netmaker {{ __netmaker_netclient_node_id }}"
   register: __netmaker_conf_netclient_crag

@@ -1,0 +1,9 @@
+---
+ARG TAG=2023
+FROM public.ecr.aws/amazonlinux/amazonlinux:${TAG}
+ARG PACKAGES="python3"
+
+RUN dnf update -y && \
+    dnf install -y ${PACKAGES} && \
+    dnf clean all && \
+    rm -rf /var/cache/dnf

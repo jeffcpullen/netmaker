@@ -1,0 +1,163 @@
+---
+
+# Used by dnf.yml to map the download dest at downloads.docker.com
+docker_docker_os_map:
+  Fedora: 'fedora'
+  CentOS: 'centos'
+  RedHat: 'rhel'
+  Amazon: 'centos'
+
+# Used in main.yml as list of supported OSs
+docker_supported_os:
+  - CentOS
+  - Fedora
+  - RedHat
+  - Amazon
+  - Archlinux
+  - FreeBSD
+  - Alpine
+  - Debian
+  - Ubuntu
+
+docker_package_manager:
+  dnf:
+    - CentOS
+    - Fedora
+    - RedHat
+    - Amazon
+  pacman:
+    - Archlinux
+  pkgng:
+    - FreeBSD
+  apk:
+    - Alpine
+  apt:
+    - Debian
+    - Ubuntu
+
+# Used in main.yml to list minimum expected packages to support a docker host
+docker_package_deps:
+  CentOS:
+    - wget
+    - git
+    - wireguard-tools
+    - jq
+    - bind-utils
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - docker-buildx-plugin
+    - docker-compose-plugin
+    - grep
+    - gawk
+  Amazon:
+    - git
+    - wireguard-tools
+    - bind-utils
+    - jq
+    - docker
+    - grep
+    - gawk
+  Fedora:
+    - wget
+    - git
+    - wireguard-tools
+    - bind-utils
+    - jq
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - docker-buildx-plugin
+    - docker-compose-plugin
+    - grep
+    - gawk
+  RedHat:
+    - wget
+    - git
+    - wireguard-tools
+    - jq
+    - bind-utils
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - docker-buildx-plugin
+    - docker-compose-plugin
+    - grep
+    - gawk
+  Archlinux:
+    - git
+    - wireguard-tools
+    - dnsutils
+    - jq
+    - docker.io
+    - docker-compose
+    - grep
+    - gawk
+  FreeBSD:
+    - git
+    - wireguard
+    - wget
+    - jq
+    - docker.io
+    - docker-compose
+    - grep
+    - gawk
+  Alpine: >-
+    git
+    wireguard-tools
+    jq
+    docker
+    docker-compose
+    grep
+    gawk
+  Debian:
+    - git
+    - wireguard-tools
+    - dnsutils
+    - jq
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - docker-buildx-plugin
+    - docker-compose-plugin
+    - grep
+    - gawk
+  Ubuntu:
+    - git
+    - wireguard-tools
+    - dnsutils
+    - jq
+    - docker-ce
+    - docker-ce-cli
+    - containerd.io
+    - docker-buildx-plugin
+    - docker-compose-plugin
+    - grep
+    - gawk
+
+# These are packages that are needed by Ansible to automate
+# configuring this host (including dependent roles in collection)
+docker_ansible_extra_packages:
+  noble:
+    - python3-packaging
+    - which
+  bookworm:
+    - python3-packaging
+    - which
+  bullseye:
+    - python3-packaging
+    # Contains the 'which' package
+    - debianutils
+  CentOS:
+    - dnf-plugins-core
+    - which
+  Fedora:
+    - dnf-plugins-core
+    - which
+  RedHat:
+    - dnf-plugins-core
+    - which
+  Amazon:
+    - dnf-plugins-core
+    - which
+...

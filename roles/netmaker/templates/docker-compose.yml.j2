@@ -4,7 +4,19 @@ services:
 
   netmaker:
     container_name: netmaker
-    image: gravitl/netmaker:$SERVER_IMAGE_TAG
+{% if netmaker_ca_bundle_url is not defined %}
+    image: gravitl/netmaker:v0.17.1
+{% endif %}
+{% if netmaker_ca_bundle_url is defined %}
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM gravitl/netmaker:$SERVER_IMAGE_TAG
+        COPY custom_ca.pem /usr/local/share/ca-certificates/custom_ca.crt
+        RUN apk update && apk add ca-certificates && rm -rf /var/cache/apk/* && update-ca-certificates
+        WORKDIR /root/
+        ENTRYPOINT ["./netmaker"]
+{% endif %}
     env_file: ./netmaker.env
     restart: always
     volumes:

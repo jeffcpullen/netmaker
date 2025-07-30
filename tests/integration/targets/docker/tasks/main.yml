@@ -1,0 +1,17 @@
+---
+
+- name: Integration Target | Tasks | Assert that test state is defined
+  ansible.builtin.assert:
+    that:
+      - test_state is defined
+      - test_state == 'present' or test_state == 'absent'
+
+- name: "Integration Target {{ test_name }} | Tasks | Main | {{ test_state }}"
+  ansible.builtin.include_role:
+    name: "jeffpullen.netmaker.{{ test_name }}"
+  vars:
+    # Containers not setup for Docker in Docker
+    docker_start_and_enable: false
+
+
+...

@@ -1,0 +1,23 @@
+---
+- name: Netclient | Docker | Ensure docker context directory exists
+  ansible.builtin.file:
+    path: "{{ netclient_docker_directory }}"
+    state: directory
+    mode: '0755'
+    owner: "{{ netclient_user }}"
+    group: "{{ netclient_group }}"
+
+- name: Netclient | Docker | Deploy docker-compose.yml
+  ansible.builtin.template:
+    src: docker-compose.yml.j2
+    dest: "{{ netclient_docker_directory }}/"
+    owner: "{{ netclient_user }}"
+    group: "{{ netclient_group }}"
+    mode: '0640'
+
+- name: Netclient | docker | Docker compose up
+  when: inventory_hostname not in groups['molecule']
+  community.docker.docker_compose_v2:
+    project_src: "{{ netclient_docker_directory }}"
+    state: present
+...

@@ -1,0 +1,10 @@
+---
+
+- name: Docker | Docker | Start and enable docker
+  when: __docker_os_family == 'RedHat'
+  ansible.builtin.systemd:
+    name: docker
+    state: "{{ docker_systemd_state }}"
+    enabled: "{{ docker_systemd_enabled }}"
+
+...

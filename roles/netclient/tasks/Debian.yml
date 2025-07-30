@@ -1,0 +1,53 @@
+---
+
+- name: Netclient | Debian | Ensure keyring directory exists
+  ansible.builtin.file:
+    path: "{{ netclient_debian_keyrings_dir }}"
+    state: directory
+    mode: '0755'
+    owner: 'root'
+    group: 'root'
+
+- name: Netclient | Debian | Check if gpg key is installed
+  ansible.builtin.stat:
+    path: "{{ netclient_debian_keyrings_dir }}/netmaker-keyring.gpg"
+  register: __netclient_apt_key_stat
+
+- name: Netclient | Debian | Install Netclient keyring
+  when: >-
+    not __netclient_apt_key_stat.stat.exists
+    or netclient_key_install_force
+  block:
+
+    - name: Netclient | Debian | Install required gnupg and apt-utils package
+      ansible.builtin.apt:
+        name:
+          - gnupg
+          - apt-utils
+        state: "{{ netclient_package_state }}"
+        update_cache: true
+
+    - name: Netclient | Debian | Download Netclient keyring
+      ansible.builtin.get_url:
+        url: "https://apt.netmaker.org/gpg.key"
+        dest: "/tmp/key.asc"
+        mode: "0644"
+
+    - name: Netclient | Debian | Dearmor GPG key
+      ansible.builtin.command: "gpg --dearmor -o {{ netclient_debian_keyrings_dir }}/netmaker-keyring.gpg /tmp/key.asc"
+      args:
+        creates: "/usr/share/keyrings/netclient.gpg"
+
+- name: Netclient | Debian | Add Netclient APT repository
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by={{ netclient_debian_keyrings_dir }}/netmaker-keyring.gpg] https://apt.netmaker.org stable main"
+    state: present
+    filename: "netclient"
+    update_cache: true
+
+- name: Netclient | Debian | Install Netclient package
+  ansible.builtin.apt:
+    name: "netclient"
+    state: "{{ netclient_package_state }}"
+    update_cache: true
+...

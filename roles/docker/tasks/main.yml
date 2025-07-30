@@ -1,0 +1,68 @@
+---
+
+- name: Docker | Main | Verify host requirements
+  when: docker_verify_host_requirements
+  block:
+
+    - name: Docker | Main | Verify that host is running supported operating system
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['distribution'] in docker_supported_os
+        fail_msg: "{{ ansible_facts['distribution'] }} is not a supported operating system"
+
+    - name: Docker | Main | Verify that host is running support architecture
+      ansible.builtin.assert:
+        that:
+          - "ansible_facts['architecture'] == 'aarch64' or
+            ansible_facts['architecture'] == 'amd64' or
+            ansible_facts['architecture'] == 'x86_64'"
+        fail_msg: "{{ ansible_facts['architecture'] }} is not a supported architecture"
+
+- name: Docker | Main | Set architecture specific variables
+  ansible.builtin.set_fact:
+    __docker_os_dist: "{{ ansible_facts['distribution'] }}"
+    __docker_os_major: "{{ ansible_facts['distribution_major_version'] }}"
+    __docker_os_family: "{{ ansible_facts['os_family'] }}"
+    __docker_os_release: "{{ ansible_facts['distribution_release'] }}"
+    __docker_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+
+- name: Docker | Main | Debug system variables
+  ansible.builtin.debug:
+    msg:
+      - "OS Distribution: {{ __docker_os_dist }}"
+      - "OS Major Version: {{ __docker_os_major }}"
+      - "OS Family: {{ __docker_os_family }}"
+      - "OS Dist Release: {{ __docker_os_release }}"
+      - "Architecture: {{ __docker_arch }}"
+
+- name: Docker | Main | Install system packages
+  when: docker_install_system_packages
+  block:
+
+    - name: Docker | Main | Set architecture specific packages
+      ansible.builtin.set_fact:
+        __docker_system_packages: "{{ docker_package_deps[__docker_os_dist] }}"
+
+    - name: Docker | Main | Install system packages for Red Hat based systems
+      when: __docker_os_family == 'RedHat'
+      ansible.builtin.include_tasks:
+        file: dnf.yml
+
+    - name: Docker | Main | Install system packages for Debian based systems
+      when: __docker_os_family == 'Debian'
+      ansible.builtin.include_tasks:
+        file: apt.yml
+
+    - name: Docker | Main | Install system packages for other systems
+      when:
+        - __docker_os_family != 'Debian'
+        - __docker_os_family != 'RedHat'
+      ansible.builtin.include_tasks:
+        file: system_deps.yml
+
+- name: Docker | Main | Start and enable Docker service
+  when: docker_start_and_enable
+  ansible.builtin.include_tasks:
+    file: docker.yml
+
+...

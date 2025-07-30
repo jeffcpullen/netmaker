@@ -1,0 +1,24 @@
+---
+
+# - name: Netclient | RedHat | Import Netclient gpg key
+#   ansible.builtin.rpm_key:
+#     state: present
+#     key: https://rpm.netmaker.org/gpg.key
+
+- name: Netclient | RedHat | Add Netclient repository
+  ansible.builtin.yum_repository:
+    name: netclient
+    description: Netclient package repository
+    baseurl: https://rpm.netmaker.org/packages
+    enabled: true
+    gpgcheck: true
+    gpgkey:
+      - https://rpm.netmaker.org/gpg.key
+
+- name: Netclient | RedHat | Install Netclient package
+  ansible.builtin.dnf:
+    name: netclient
+    state: "{{ netclient_package_state }}"
+    update_cache: true
+
+...

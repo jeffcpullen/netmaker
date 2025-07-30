@@ -1,0 +1,58 @@
+---
+
+- name: Docker | Apt | Install extra packages (apt)
+  when:
+    - docker_extra_packages is defined
+    - docker_extra_packages | length > 0
+  ansible.builtin.apt:
+    name: "{{ docker_extra_packages }}"
+    state: "{{ docker_package_state }}"
+    update_cache: true
+
+- name: Docker | Apt | Install ansible extra packages (apt)
+  when: __docker_os_release in docker_ansible_extra_packages
+  ansible.builtin.apt:
+    name: "{{ docker_ansible_extra_packages[__docker_os_release] }}"
+    state: "{{ docker_package_state }}"
+    update_cache: true
+
+- name: Docker | Apt | Install base packages
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+    state: "{{ docker_package_state }}"
+    update_cache: true
+
+- name: Docker | Apt | Ensure keyring directory exists
+  ansible.builtin.file:
+    path: '/etc/apt/keyrings'
+    state: directory
+    mode: '0755'
+    owner: 'root'
+    group: 'root'
+
+- name: Docker | Apt | Add Docker keyring
+  vars:
+    __docker_dist_l: "{{ __docker_os_dist | lower }}"
+  ansible.builtin.get_url:
+    url: "https://download.docker.com/linux/{{ __docker_dist_l }}/gpg"
+    dest: /etc/apt/keyrings/docker.asc
+    owner: "root"
+    group: "root"
+    mode: '0644'
+
+- name: Docker | Apt | Add Docker repository
+  ansible.builtin.apt_repository:
+    repo: >
+      deb [arch={{ __docker_arch }} signed-by=/etc/apt/keyrings/docker.asc]
+      https://download.docker.com/linux/{{ __docker_os_dist | lower }}
+      {{ __docker_os_release }} stable
+    state: present
+
+- name: Docker | Apt | Install docker dependencies (apt)
+  ansible.builtin.apt:
+    name: "{{ __docker_system_packages }}"
+    state: "{{ docker_package_state }}"
+    update_cache: true
+...

@@ -1,0 +1,36 @@
+---
+- name: Netclient | Main | Netclient package installation
+  when:
+    - netclient_install_method == 'package'
+  block:
+
+    - name: Netclient | Main | Set architecture specific variables
+      ansible.builtin.set_fact:
+        __netclient_os_dist: "{{ ansible_facts['distribution'] }}"
+        __netclient_os_major: "{{ ansible_facts['distribution_major_version'] }}"
+        __netclient_os_family: "{{ ansible_facts['os_family'] }}"
+        __netclient_os_release: "{{ ansible_facts['distribution_release'] }}"
+        __netclient_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
+
+    - name: Netclient | Main | Debug system variables
+      ansible.builtin.debug:
+        msg:
+          - "OS Distribution: {{ __netclient_os_dist }}"
+          - "OS Major Version: {{ __netclient_os_major }}"
+          - "OS Family: {{ __netclient_os_family }}"
+          - "OS Dist Release: {{ __netclient_os_release }}"
+          - "Architecture: {{ __netclient_arch }}"
+
+    - name: Netclient | Main | Check OS family is supported for package install method
+      ansible.builtin.assert:
+        that: ansible_os_family in netclient_package_supported_families
+
+    - name: Netclient | Main | Call os family specific package installation method
+      ansible.builtin.include_tasks:
+        file: "{{ ansible_facts['os_family'] }}.yml"
+
+- name: Netclient | Main | Netclient Docker installation
+  when: netclient_install_method == 'container'
+  ansible.builtin.include_tasks:
+    file: docker.yml
+...

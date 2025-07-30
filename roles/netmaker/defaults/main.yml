@@ -135,7 +135,8 @@ netmaker_sql_user: netmaker
 netmaker_sql_pass:
 # Sets sslmode psql settings (verify-ca or verify-full)
 netmaker_sql_ssl_mode: verify-full
-
+# An additional CA trust bundle to install that is installed when url is given
+# netmaker_ca_bundle_url: https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
 #### Automation Preferences ####
 ## These are not generally needed
 
@@ -148,22 +149,6 @@ netmaker_repo: "{{ netmaker_repo_base }}/{{ netmaker_repo_branch }}"
 # Netmaker config file settings. If user, group or mode are not specified
 # the netmaker_user, netmaker_group and netmaker_mode settings are used
 netmaker_configs:
-  # - name: compose
-  #   dest: "{{ netmaker_dir['path'] }}/docker-compose.yml"
-  #   source: "{{ netmaker_repo }}/compose/docker-compose.yml"
-  #   pro_only: false
-  # - name: caddyfile
-  #   dest: "{{ netmaker_dir['path'] }}/Caddyfile"
-  #   source: "{{ netmaker_repo }}/docker/Caddyfile"
-  #   pro_only: false
-  # - name: caddyfile_pro
-  #   dest: "{{ netmaker_dir['path'] }}/Caddyfile"
-  #   source: "{{ netmaker_repo }}/docker/Caddyfile-pro"
-  #   pro_only: true
-  # - name: compose_pro
-  #   dest: "{{ netmaker_dir['path'] }}/docker-compose.override.yml"
-  #   source: "{{ netmaker_repo }}/compose/docker-compose.pro.yml"
-  #   pro_only: true
   - name: default_env
     dest: "{{ netmaker_dir['path'] }}/netmaker.default.env"
     source: "{{ netmaker_repo }}/scripts/netmaker.default.env"
@@ -179,37 +164,32 @@ netmaker_configs:
     pro_only: false
 
 # Enable/disable parts of the automation
-netmaker_verify_host_requirements: true
-netmaker_install_system_packages: true
 netmaker_install_yq_binary: true
 netmaker_install_netmaker: true
 netmaker_install_netclient: true
 
-# List of package names that should be installed first
-# these will be installed to all hosts targetted
-netmaker_extra_packages: []
-
-netmaker_server_firewall_rules:
-  - comment: 'Allow HTTPS traffic for secure web connections
-      (Caddy, Dashboard, REST API)'
-    proto: tcp
-    port: 443
-    rule: 'allow'
-  - comment: 'Allow HTTP traffic for Caddy, which uses port
-      80 to generate SSL/TLS certificates automatically '
-    proto: tcp
-    port: 80
-    rule: 'allow'
-  - comment: 'Allow WireGuard VPN traffic on UDP port 51821 for
-      secure peer communication'
-    proto: udp
-    port: 51821
-    rule: 'allow'
-  - comment: 'Allow WireGuard VPN traffic on UDP port 51821 for
-      secure peer communication'
-    proto: udp
-    port: 443
-    rule: 'allow'
-  - comment: 'Only log blocked connections'
-    logging: 'low'
+# Not implemented yet
+# netmaker_server_firewall_rules:
+#   - comment: 'Allow HTTPS traffic for secure web connections
+#       (Caddy, Dashboard, REST API)'
+#     proto: tcp
+#     port: 443
+#     rule: 'allow'
+#   - comment: 'Allow HTTP traffic for Caddy, which uses port
+#       80 to generate SSL/TLS certificates automatically '
+#     proto: tcp
+#     port: 80
+#     rule: 'allow'
+#   - comment: 'Allow WireGuard VPN traffic on UDP port 51821 for
+#       secure peer communication'
+#     proto: udp
+#     port: 51821
+#     rule: 'allow'
+#   - comment: 'Allow WireGuard VPN traffic on UDP port 51821 for
+#       secure peer communication'
+#     proto: udp
+#     port: 443
+#     rule: 'allow'
+#   - comment: 'Only log blocked connections'
+#     logging: 'low'
 ...

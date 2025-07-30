@@ -4,13 +4,6 @@
   ansible.builtin.debug:
     var: __netmaker_network_list | selectattr('netid', 'equalto', 'netmaker')
 
-# - name: Netmaker | setup_mesh | Get user token
-#   ansible.builtin.uri:
-#     url: https://api.{{ netmaker_base_domain }}/api/users/adm/authenticate
-#     user: your_username
-#     password: "{{ netmaker_api_password }}"
-#     method: POST
-
 - name: Netmaker | setup_mesh | Create netmaker network
   when: __netmaker_network_list | selectattr('netid', 'equalto', 'netmaker') | length != 1
   ansible.builtin.uri:
@@ -63,7 +56,7 @@
   ansible.builtin.debug:
     var: __netmaker_setup_entitlement_key['json']
 
-- name: Netmaker | setup_mesh | Update enrollment key list
+- name: Netmaker | setup_mesh | Update enrollment key list  # noqa: no-handler
   when: __netmaker_setup_entitlement_key['changed']
   ansible.builtin.include_tasks:
     file: enrollment_key_list.yml

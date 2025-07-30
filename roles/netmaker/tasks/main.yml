@@ -1,69 +1,20 @@
 ---
 
-- name: Netmaker | Main | Debug ansible_facts
-  ansible.builtin.debug:
-    var: ansible_facts
-    verbosity: 3
-
-- name: Netmaker | Main | Verify host requirements
-  when: netmaker_verify_host_requirements
-  block:
-
-    - name: Netmaker | Main | Verify that host is running supported operating system
-      ansible.builtin.assert:
-        that:
-          - ansible_facts['distribution'] in netmaker_supported_os
-        fail_msg: "{{ ansible_facts['distribution'] }} is not a supported operating system"
-
-    - name: Netmaker | Main | Verify that host is running support architecture
-      ansible.builtin.assert:
-        that:
-          - "ansible_facts['architecture'] == 'aarch64' or
-            ansible_facts['architecture'] == 'amd64' or
-            ansible_facts['architecture'] == 'x86_64'"
-        fail_msg: "{{ ansible_facts['architecture'] }} is not a supported architecture"
-
-- name: Netmaker | Main | Set architecture specific variables
+- name: Netmaker | Main | Set architecture specific variable
   ansible.builtin.set_fact:
-    __netmaker_os_dist: "{{ ansible_facts['distribution'] }}"
-    __netmaker_os_major: "{{ ansible_facts['distribution_major_version'] }}"
-    __netmaker_os_family: "{{ ansible_facts['os_family'] }}"
-    __netmaker_os_release: "{{ ansible_facts['distribution_release'] }}"
     __netmaker_arch: "{{ 'arm64' if ansible_facts['architecture'] == 'aarch64' else 'amd64' }}"
 
-- name: Netmaker | Main | Debug system variables
-  ansible.builtin.debug:
-    msg:
-      - "OS Distribution: {{ __netmaker_os_dist }}"
-      - "OS Major Version: {{ __netmaker_os_major }}"
-      - "OS Family: {{ __netmaker_os_family }}"
-      - "OS Dist Release: {{ __netmaker_os_release }}"
-      - "Architecture: {{ __netmaker_arch }}"
-
-- name: Netmaker | Main | Install system packages
-  when: netmaker_install_system_packages
-  block:
-
-    - name: Netmaker | Main | Set architecture specific packages
-      ansible.builtin.set_fact:
-        __netmaker_system_packages: "{{ netmaker_package_deps[__netmaker_os_dist] }}"
-
-    - name: Netmaker | Main | Install system packages for Red Hat based systems
-      when: __netmaker_os_family == 'RedHat'
-      ansible.builtin.include_tasks:
-        file: dnf.yml
-
-    - name: Netmaker | Main | Install system packages for Debian based systems
-      when: __netmaker_os_family == 'Debian'
-      ansible.builtin.include_tasks:
-        file: apt.yml
-
-    - name: Netmaker | Main | Install system packages for other systems
-      when:
-        - __netmaker_os_family != 'Debian'
-        - __netmaker_os_family != 'RedHat'
-      ansible.builtin.include_tasks:
-        file: system_deps.yml
+- name: Netmaker | Main | Install custom CA bundle
+  when:
+    - netmaker_ca_bundle_url is defined
+    - netmaker_ca_bundle_url | length > 0
+  ansible.builtin.get_url:
+    url: "{{ netmaker_ca_bundle_url }}"
+    dest: "{{ netmaker_dir['path'] }}/custom_ca.pem"
+    owner: "{{ netmaker_user }}"
+    group: "{{ netmaker_group }}"
+    mode: '0644'
+  register: __netmaker_main_install_custom_ca
 
 - name: Netmaker | Main | Install yq binary
   when: netmaker_install_yq_binary

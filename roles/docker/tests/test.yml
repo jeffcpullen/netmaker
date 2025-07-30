@@ -1,0 +1,11 @@
+---
+
+- name: Test docker role playbook
+  hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Test jeffpullen.netmaker.docker
+      ansible.builtin.include_role:
+        name: jeffpullen.netmaker.docker
+
+...

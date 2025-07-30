@@ -1,0 +1,42 @@
+---
+# argument spec file for jeffpullen.netmaker.docker
+
+argument_specs:
+  main:
+    short_description: "Install and configure Netclient on a host"
+    options:
+      netclient_token:
+        type: str
+        description: 'Token required to register the system.'
+        required: true
+      netclient_install_method:
+        type: str
+        description: "The method that Netclient will be installed. Netmaker ships packages
+          and docker containers as an available option."
+        default: 'package'
+        required: false
+        choices:
+          - 'package'
+          - 'container'
+      netclient_package_state:
+        type: str
+        description: "Setting to latest will update netclient if a newer version
+          is available."
+        default: 'present'
+        required: false
+        choices:
+          - 'present'
+          - 'latest'
+          - 'absent'
+      netclient_debian_keyrings_dir:
+        type: str
+        description: "The directory that Debian based systems should install the
+          netmaker repository gpg key."
+        default: '/usr/share/keyrings'
+        required: false
+      netclient_key_install_force:
+        type: bool
+        description: "Force reinstallation of gpg keys even if they already exist"
+        default: 'false'
+        required: false
+...
